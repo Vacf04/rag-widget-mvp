@@ -156,10 +156,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Valid Bearer JWT for existing tenant attaches `{ id, email }` to `request.tenant` and returns `true`
-- [ ] Missing header, non-Bearer scheme, invalid/expired token, or deleted tenant throws `UnauthorizedException`
-- [ ] Unit tests in `jwt-auth.guard.spec.ts` pass (at least 5 tests)
-- [ ] Gate check passes: `cd backend && npm test`
+- [x] Valid Bearer JWT for existing tenant attaches `{ id, email }` to `request.tenant` and returns `true`
+- [x] Missing header, non-Bearer scheme, invalid/expired token, or deleted tenant throws `UnauthorizedException`
+- [x] Unit tests in `jwt-auth.guard.spec.ts` pass (at least 5 tests)
+- [x] Gate check passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
