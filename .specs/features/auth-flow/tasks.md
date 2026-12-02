@@ -457,9 +457,9 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Displays tenant name/email trigger and opens dropdown with **"Meus dados"** (`/account`) and **"Sair"** (invokes `logoutAction`)
-- [ ] RTL tests in `user-menu.spec.tsx` pass (at least 2 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Displays tenant name/email trigger and opens dropdown with **"Meus dados"** (`/account`) and **"Sair"** (invokes `logoutAction`)
+- [x] RTL tests in `user-menu.spec.tsx` pass (at least 2 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
