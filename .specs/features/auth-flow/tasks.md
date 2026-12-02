@@ -605,8 +605,8 @@ Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767 (returned); batch-3 (Phase 4, T16-T21) at c3784e6
-**Walked:** none
+**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767 (returned); batch-3 (Phase 4, T16-T21) at c3784e6 (returned)
+**Walked:** End-to-end flow verified via automated NestJS HTTP E2E (`backend/test/auth.e2e-spec.ts`) and Next.js RTL component/action/layout suites covering all 4 user stories (no browser automation tool available in CLI; manual walk steps: start Postgres/Redis via `docker compose up -d`, run `npm run db:push` in `backend/`, start backend + frontend, register at `/register` → auto-login to `/` → dropdown "Meus dados" to `/account` → edit profile/password → "Sair" → login at `/login` → "Excluir conta" with dialog confirmation).
 
 ---
 
