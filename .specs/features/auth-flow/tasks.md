@@ -372,11 +372,11 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Sends `PUT /auth/me` with `name`, `email`, and optional `currentPassword`/`newPassword`
-- [ ] Calls `revalidatePath('/', 'layout')` on success and returns `{ success: true, message, data }`
-- [ ] Returns `{ success: false, message }` on missing token, API error (`400`/`401`/`409`), or network failure
-- [ ] Unit tests in `update-account-action.spec.ts` pass (at least 4 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Sends `PUT /auth/me` with `name`, `email`, and optional `currentPassword`/`newPassword`
+- [x] Calls `revalidatePath('/', 'layout')` on success and returns `{ success: true, message, data }`
+- [x] Returns `{ success: false, message }` on missing token, API error (`400`/`401`/`409`), or network failure
+- [x] Unit tests in `update-account-action.spec.ts` pass (at least 4 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
