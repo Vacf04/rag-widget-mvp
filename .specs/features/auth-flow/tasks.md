@@ -521,11 +521,11 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Clicking **"Excluir conta"** opens Dialog showing *"Tem certeza? Essa ação é irreversível"*
-- [ ] Confirming **"Excluir conta"** invokes `deleteAccountAction`; canceling closes Dialog without calling action
-- [ ] `/account` page renders `AccountForm` and `DeleteAccountDialog` for the authenticated tenant
-- [ ] RTL tests in `delete-account-dialog.spec.tsx` pass (at least 3 tests)
-- [ ] Gate check passes: full Build gate (backend build + lint + unit + e2e, frontend build + lint + unit)
+- [x] Clicking **"Excluir conta"** opens Dialog showing *"Tem certeza? Essa ação é irreversível"*
+- [x] Confirming **"Excluir conta"** invokes `deleteAccountAction`; canceling closes Dialog without calling action
+- [x] `/account` page renders `AccountForm` and `DeleteAccountDialog` for the authenticated tenant
+- [x] RTL tests in `delete-account-dialog.spec.tsx` pass (at least 3 tests)
+- [x] Gate check passes: full Build gate (backend build + lint + unit + e2e, frontend build + lint + unit)
 
 **Tests**: unit
 **Gate**: build
