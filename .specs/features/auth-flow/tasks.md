@@ -500,10 +500,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Pre-fills `name` and `email` from initial tenant props
-- [ ] Validates fields with `mode: 'onTouched'`, submits via `updateAccountAction`, displays success or error feedback
-- [ ] RTL tests in `account-form.spec.tsx` pass (at least 3 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Pre-fills `name` and `email` from initial tenant props
+- [x] Validates fields with `mode: 'onTouched'`, submits via `updateAccountAction`, displays success or error feedback
+- [x] RTL tests in `account-form.spec.tsx` pass (at least 3 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
