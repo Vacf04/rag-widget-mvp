@@ -394,10 +394,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Successful `DELETE /auth/me` clears `access_token` cookie and calls `redirect('/login')`
-- [ ] API error or network failure returns `{ success: false, message }` without clearing cookie
-- [ ] Unit tests in `delete-account-action.spec.ts` pass (at least 3 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Successful `DELETE /auth/me` clears `access_token` cookie and calls `redirect('/login')`
+- [x] API error or network failure returns `{ success: false, message }` without clearing cookie
+- [x] Unit tests in `delete-account-action.spec.ts` pass (at least 3 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
