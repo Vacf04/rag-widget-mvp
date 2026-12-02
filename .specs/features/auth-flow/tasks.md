@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/auth-flow/design.md`
-**Status**: In Progress
+**Status**: Done
 **Approved**: 2026-12-02 - user: "subagentes por lote"
 **Build**: `cd backend && npm run build && npm run lint; cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
 **Run backend-unit**: `cd backend && npx vitest run src/modules/auth --reporter=verbose`

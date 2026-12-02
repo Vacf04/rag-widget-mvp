@@ -10,5 +10,4 @@
 
 ## Handoff
 
-- Active feature: `auth-flow`
-- Phase: Design & Tasks drafted, awaiting user approval of `tasks.md`.
+- Completed feature: `auth-flow` (21 tasks T1-T21, 3 verifier findings closed in `cc87f88`).

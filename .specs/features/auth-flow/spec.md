@@ -148,14 +148,14 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AUTH-01 | P1: Tenant Registration with Auto-Login (Backend `POST /auth/register`) | Phase 1-2 | In Tasks |
-| AUTH-02 | P1: Tenant Registration with Auto-Login (Frontend `/register` + cookie) | Phase 3-4 | In Tasks |
-| AUTH-03 | P1: Tenant Login & Route Protection (Backend `POST /auth/login`) | Phase 1-2 | In Tasks |
-| AUTH-04 | P1: Tenant Login & Route Protection (Frontend `/login` + route guards) | Phase 3-4 | In Tasks |
-| AUTH-05 | P1: Tenant Profile Retrieval (`GET /auth/me`), Dashboard Shell & Logout | Phase 1-4 | In Tasks |
-| AUTH-06 | P2: Edit Tenant Profile (`PUT /auth/me` + `/account` form) | Phase 1-4 | In Tasks |
-| AUTH-07 | P2: Delete Account (`DELETE /auth/me` + confirmation dialog) | Phase 1-4 | In Tasks |
-| AUTH-08 | Edge Cases: Rate limiting, concurrent email uniqueness, deleted-tenant JWT rejection | Phase 1-2 | In Tasks |
+| AUTH-01 | P1: Tenant Registration with Auto-Login (Backend `POST /auth/register`) | Phase 1-2 | Verified |
+| AUTH-02 | P1: Tenant Registration with Auto-Login (Frontend `/register` + cookie) | Phase 3-4 | Verified |
+| AUTH-03 | P1: Tenant Login & Route Protection (Backend `POST /auth/login`) | Phase 1-2 | Verified |
+| AUTH-04 | P1: Tenant Login & Route Protection (Frontend `/login` + route guards) | Phase 3-4 | Verified |
+| AUTH-05 | P1: Tenant Profile Retrieval (`GET /auth/me`), Dashboard Shell & Logout | Phase 1-4 | Verified |
+| AUTH-06 | P2: Edit Tenant Profile (`PUT /auth/me` + `/account` form) | Phase 1-4 | Verified |
+| AUTH-07 | P2: Delete Account (`DELETE /auth/me` + confirmation dialog) | Phase 1-4 | Verified |
+| AUTH-08 | Edge Cases: Rate limiting, concurrent email uniqueness, deleted-tenant JWT rejection | Phase 1-2 | Verified |
 
 **Coverage:** 8 total, 8 mapped to tasks, 0 unmapped
 
