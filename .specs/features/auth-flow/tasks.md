@@ -134,11 +134,11 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `RegisterDto` enforces `name` (1..120), `email` (`@IsEmail`, max 255), `password` (8..128)
-- [ ] `LoginDto` enforces `email` (`@IsEmail`, max 255), `password` (1..128)
-- [ ] `UpdateMeDto` enforces `name` (1..120), `email` (`@IsEmail`, max 255), optional `currentPassword` (max 128), optional `newPassword` (8..128)
-- [ ] Unit tests in `auth.dto.spec.ts` pass (at least 6 tests)
-- [ ] Gate check passes: `cd backend && npm test`
+- [x] `RegisterDto` enforces `name` (1..120), `email` (`@IsEmail`, max 255), `password` (8..128)
+- [x] `LoginDto` enforces `email` (`@IsEmail`, max 255), `password` (1..128)
+- [x] `UpdateMeDto` enforces `name` (1..120), `email` (`@IsEmail`, max 255), optional `currentPassword` (max 128), optional `newPassword` (8..128)
+- [x] Unit tests in `auth.dto.spec.ts` pass (at least 6 tests)
+- [x] Gate check passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
