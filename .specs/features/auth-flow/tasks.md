@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/auth-flow/design.md`
-**Status**: Approved
+**Status**: In Progress
 **Approved**: 2026-12-02 - user: "subagentes por lote"
 **Build**: `cd backend && npm run build && npm run lint; cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
 **Run backend-unit**: `cd backend && npx vitest run src/modules/auth --reporter=verbose`
@@ -93,9 +93,9 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `@nestjs/jwt` installed in `backend/package.json`
-- [ ] All 5 auth interfaces exported from `backend/src/modules/auth/interfaces/auth.interface.ts`
-- [ ] Gate check passes: `cd backend && npm run build && npm run lint`
+- [x] `@nestjs/jwt` installed in `backend/package.json`
+- [x] All 5 auth interfaces exported from `backend/src/modules/auth/interfaces/auth.interface.ts`
+- [x] Gate check passes: `cd backend && npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
@@ -605,7 +605,7 @@ Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003
 **Walked:** none
 
 ---
