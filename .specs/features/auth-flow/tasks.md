@@ -267,10 +267,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `TenantProfile`, `AuthTokenPayload`, `DeleteAccountResult`, and `AuthActionResult` exported from `frontend/src/features/auth/types/index.ts`
-- [ ] `loginSchema`, `registerSchema` (min 8 chars + `confirmPassword` match), and `updateAccountSchema` (optional password change requiring `currentPassword` + matching `confirmNewPassword`) implemented
-- [ ] Unit tests in `auth-schemas.spec.ts` pass (at least 6 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] `TenantProfile`, `AuthTokenPayload`, `DeleteAccountResult`, and `AuthActionResult` exported from `frontend/src/features/auth/types/index.ts`
+- [x] `loginSchema`, `registerSchema` (min 8 chars + `confirmPassword` match), and `updateAccountSchema` (optional password change requiring `currentPassword` + matching `confirmNewPassword`) implemented
+- [x] Unit tests in `auth-schemas.spec.ts` pass (at least 6 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
