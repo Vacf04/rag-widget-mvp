@@ -352,9 +352,9 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `logoutAction()` clears `access_token` cookie and calls `redirect('/login')`
-- [ ] Unit tests in `logout-action.spec.ts` pass (at least 1 test)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] `logoutAction()` clears `access_token` cookie and calls `redirect('/login')`
+- [x] Unit tests in `logout-action.spec.ts` pass (at least 1 test)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
