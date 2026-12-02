@@ -247,9 +247,9 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Radix packages installed and `input.tsx`, `label.tsx`, `card.tsx`, `dialog.tsx`, `dropdown-menu.tsx` created in `frontend/src/components/ui/`
-- [ ] Zero literal Tailwind green classes (`bg-green-500`, etc.); only semantic tokens (`--primary`, `bg-card`, `border-border`, etc.)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
+- [x] Radix packages installed and `input.tsx`, `label.tsx`, `card.tsx`, `dialog.tsx`, `dropdown-menu.tsx` created in `frontend/src/components/ui/`
+- [x] Zero literal Tailwind green classes (`bg-green-500`, etc.); only semantic tokens (`--primary`, `bg-card`, `border-border`, etc.)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
@@ -605,7 +605,7 @@ Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003
+**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767
 **Walked:** none
 
 ---
