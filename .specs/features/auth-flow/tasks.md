@@ -113,10 +113,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `hash()` generates unique per-call `<saltHex>:<keyHex>` hashes
-- [ ] `verify()` returns `true` for matching password, `false` for wrong password or malformed stored hash
-- [ ] Unit tests in `password.provider.spec.ts` pass (at least 4 tests)
-- [ ] Gate check passes: `cd backend && npm test`
+- [x] `hash()` generates unique per-call `<saltHex>:<keyHex>` hashes
+- [x] `verify()` returns `true` for matching password, `false` for wrong password or malformed stored hash
+- [x] Unit tests in `password.provider.spec.ts` pass (at least 4 tests)
+- [x] Gate check passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
