@@ -288,11 +288,11 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `setAuthCookie()` sets `access_token` with `httpOnly: true`, `sameSite: 'lax'`, `path: '/'`, `maxAge: 86400`, `secure: process.env.NODE_ENV === 'production'`
-- [ ] `clearAuthCookie()` deletes `access_token`
-- [ ] `getCurrentTenant()` returns `null` when cookie is absent or `GET /auth/me` fails/returns `401`, and returns `TenantProfile` on `200`
-- [ ] Unit tests in `session.spec.ts` pass (at least 5 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] `setAuthCookie()` sets `access_token` with `httpOnly: true`, `sameSite: 'lax'`, `path: '/'`, `maxAge: 86400`, `secure: process.env.NODE_ENV === 'production'`
+- [x] `clearAuthCookie()` deletes `access_token`
+- [x] `getCurrentTenant()` returns `null` when cookie is absent or `GET /auth/me` fails/returns `401`, and returns `TenantProfile` on `200`
+- [x] Unit tests in `session.spec.ts` pass (at least 5 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
