@@ -6,4 +6,5 @@ dist/
 coverage/
 backend/uploads/
 *.log
+*.tsbuildinfo
 .DS_Store
