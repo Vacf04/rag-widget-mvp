@@ -331,10 +331,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Successful registration sets `access_token` cookie and calls `redirect('/')`
-- [ ] Backend error (`409`) or network failure returns `{ success: false, message }` without setting cookie
-- [ ] Unit tests in `register-action.spec.ts` pass (at least 3 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Successful registration sets `access_token` cookie and calls `redirect('/')`
+- [x] Backend error (`409`) or network failure returns `{ success: false, message }` without setting cookie
+- [x] Unit tests in `register-action.spec.ts` pass (at least 3 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
