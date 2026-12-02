@@ -130,11 +130,11 @@ describe('AuthService', () => {
     });
   });
 
-  it('throws ConflictException when registering an already existing email', async () => {
+  it('hashes password and throws generic BadRequestException when registering an already existing email', async () => {
     const { db } = createDbMock({
       selectResults: [[{ id: 'existing-id' }]],
     });
-    const { service } = createService(db);
+    const { service, passwordProvider } = createService(db);
 
     await expect(
       service.register({
@@ -142,10 +142,13 @@ describe('AuthService', () => {
         email: 'admin@acme.com',
         password: 'password123',
       }),
-    ).rejects.toThrow(new ConflictException('E-mail já cadastrado'));
+    ).rejects.toThrow(
+      new BadRequestException('Não foi possível concluir o cadastro'),
+    );
+    expect(passwordProvider.hash).toHaveBeenCalledWith('password123');
   });
 
-  it('maps PostgreSQL unique constraint 23505 to ConflictException on register', async () => {
+  it('maps PostgreSQL unique constraint 23505 to BadRequestException on register', async () => {
     const pgError = Object.assign(new Error('duplicate key value'), {
       cause: { code: '23505' },
     });
@@ -161,7 +164,9 @@ describe('AuthService', () => {
         email: 'race@acme.com',
         password: 'password123',
       }),
-    ).rejects.toThrow(new ConflictException('E-mail já cadastrado'));
+    ).rejects.toThrow(
+      new BadRequestException('Não foi possível concluir o cadastro'),
+    );
   });
 
   it('logs in with valid normalized email and password and returns accessToken', async () => {

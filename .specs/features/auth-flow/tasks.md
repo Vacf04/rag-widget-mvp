@@ -538,8 +538,8 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 **C1** - `POST /auth/register` creates normalized tenant with hashed password and unique `publicKey`, returns `201` with 24h JWT `accessToken` and no `Set-Cookie` header (AUTH-01, AC 1)
 Proof: run backend-e2e | ✓ AuthController (e2e) > POST /auth/register > creates tenant and returns 24h accessToken without cookies
 
-**C2** - `POST /auth/register` returns `409` `"E-mail já cadastrado"` on duplicate email (case-insensitive) (AUTH-01, AC 2)
-Proof: run backend-e2e | ✓ AuthController (e2e) > POST /auth/register > rejects duplicate email with 409
+**C2** - `POST /auth/register` returns generic `400` without email enumeration and with similar response timing on duplicate email (case-insensitive) (AUTH-01, AC 2)
+Proof: run backend-e2e | ✓ AuthController (e2e) > POST /auth/register > rejects duplicate email with generic 400 and similar response timing
 
 **C3** - `POST /auth/register` returns `400` on invalid input, short password (< 8), over-length strings, or unknown fields (AUTH-01, AC 3)
 Proof: run backend-e2e | ✓ AuthController (e2e) > POST /auth/register > rejects invalid payload and unknown properties with 400
@@ -595,8 +595,8 @@ Proof: run frontend-unit | ✓ DeleteAccountDialog > opens confirmation dialog a
 **C20** - Strict rate limit returns `429` after 5 requests within 60 seconds on `POST /auth/login` (AUTH-08)
 Proof: run backend-e2e | ✓ AuthController (e2e) > Rate limiting > returns 429 after 5 login requests within 60 seconds
 
-**C21** - Concurrent duplicate email registration maps PostgreSQL unique violation `23505` to `409` `"E-mail já cadastrado"` (AUTH-08)
-Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23505 to ConflictException on register
+**C21** - Concurrent duplicate email registration maps PostgreSQL unique violation `23505` to generic `400` `BadRequestException` to avoid enumeration (AUTH-08)
+Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23505 to BadRequestException on register
 
 ---
 
@@ -605,7 +605,7 @@ Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767 (returned); batch-3 (Phase 4, T16-T21) at c3784e6 (returned)
+**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767 (returned); batch-3 (Phase 4, T16-T21) at c3784e6 (returned); verifier at fb9aeca (returned)
 **Walked:** End-to-end flow verified via automated NestJS HTTP E2E (`backend/test/auth.e2e-spec.ts`) and Next.js RTL component/action/layout suites covering all 4 user stories (no browser automation tool available in CLI; manual walk steps: start Postgres/Redis via `docker compose up -d`, run `npm run db:push` in `backend/`, start backend + frontend, register at `/register` → auto-login to `/` → dropdown "Meus dados" to `/account` → edit profile/password → "Sair" → login at `/login` → "Excluir conta" with dialog confirmation).
 
 ---

@@ -279,7 +279,8 @@ describe('AuthController (e2e)', () => {
       expect(decoded.exp - decoded.iat).toBe(86_400);
     });
 
-    it('rejects duplicate email with 409', async () => {
+    it('rejects duplicate email with generic 400 and similar response timing', async () => {
+      const startFirst = performance.now();
       await request(app.getHttpServer())
         .post('/auth/register')
         .send({
@@ -288,7 +289,9 @@ describe('AuthController (e2e)', () => {
           password: 'password123',
         })
         .expect(201);
+      const firstDurationMs = performance.now() - startFirst;
 
+      const startDuplicate = performance.now();
       const duplicate = await request(app.getHttpServer())
         .post('/auth/register')
         .send({
@@ -296,11 +299,13 @@ describe('AuthController (e2e)', () => {
           email: 'OWNER@ACME.COM',
           password: 'password456',
         })
-        .expect(409);
+        .expect(400);
+      const duplicateDurationMs = performance.now() - startDuplicate;
 
       expect(duplicate.body.success).toBe(false);
-      expect(duplicate.body.status).toBe(409);
-      expect(duplicate.body.message).toBe('E-mail já cadastrado');
+      expect(duplicate.body.status).toBe(400);
+      expect(duplicate.body.message).toBe('Não foi possível concluir o cadastro');
+      expect(duplicateDurationMs).toBeGreaterThanOrEqual(firstDurationMs * 0.25);
     });
 
     it('rejects invalid payload and unknown properties with 400', async () => {
@@ -333,7 +338,7 @@ describe('AuthController (e2e)', () => {
 
   describe('POST /auth/login', () => {
     it('authenticates valid credentials and returns accessToken without cookies', async () => {
-      await request(app.getHttpServer())
+      const registerRes = await request(app.getHttpServer())
         .post('/auth/register')
         .send({
           name: 'Acme Corp',
@@ -341,6 +346,11 @@ describe('AuthController (e2e)', () => {
           password: 'password123',
         })
         .expect(201);
+
+      const registeredPayload = await jwtService.verifyAsync<{
+        sub: string;
+        email: string;
+      }>(registerRes.body.data.accessToken);
 
       const response = await request(app.getHttpServer())
         .post('/auth/login')
@@ -354,6 +364,16 @@ describe('AuthController (e2e)', () => {
       expect(response.body.success).toBe(true);
       expect(response.body.status).toBe(200);
       expect(typeof response.body.data.accessToken).toBe('string');
+
+      const decoded = await jwtService.verifyAsync<{
+        sub: string;
+        email: string;
+        iat: number;
+        exp: number;
+      }>(response.body.data.accessToken);
+      expect(decoded.sub).toBe(registeredPayload.sub);
+      expect(decoded.email).toBe('login@acme.com');
+      expect(decoded.exp - decoded.iat).toBe(86_400);
     });
 
     it('returns 401 Credenciais inválidas for invalid credentials', async () => {

@@ -45,6 +45,9 @@ export class AuthService {
     const normalizedEmail = dto.email.trim().toLowerCase();
     const trimmedName = dto.name.trim();
 
+    // Always hash before checking existence so duplicate-email timing matches normal registration.
+    const passwordHash = await this.passwordProvider.hash(dto.password);
+
     const [existing] = await this.db
       .select({ id: tenants.id })
       .from(tenants)
@@ -52,10 +55,9 @@ export class AuthService {
       .limit(1);
 
     if (existing) {
-      throw new ConflictException('E-mail já cadastrado');
+      throw new BadRequestException('Não foi possível concluir o cadastro');
     }
 
-    const passwordHash = await this.passwordProvider.hash(dto.password);
     const publicKey = `pk_${randomBytes(16).toString('hex')}`;
 
     let created: { id: string; email: string } | undefined;
@@ -74,7 +76,7 @@ export class AuthService {
         });
     } catch (error) {
       if (isUniqueViolationError(error)) {
-        throw new ConflictException('E-mail já cadastrado');
+        throw new BadRequestException('Não foi possível concluir o cadastro');
       }
       throw error;
     }
