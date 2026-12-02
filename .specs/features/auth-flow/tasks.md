@@ -415,10 +415,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Uses `useForm` with `zodResolver(loginSchema)` and `mode: 'onTouched'`
-- [ ] Shows inline validation error on blur without submitting; disables submit button with loading text while submitting; renders server error banner; links to `/register`
-- [ ] RTL tests in `login-form.spec.tsx` pass (at least 4 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Uses `useForm` with `zodResolver(loginSchema)` and `mode: 'onTouched'`
+- [x] Shows inline validation error on blur without submitting; disables submit button with loading text while submitting; renders server error banner; links to `/register`
+- [x] RTL tests in `login-form.spec.tsx` pass (at least 4 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
@@ -605,7 +605,7 @@ Proof: run backend-unit | ✓ AuthService > maps PostgreSQL unique constraint 23
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767
+**Dispatched:** batch-1 (Phases 1-2, T1-T7) at 5549003 (returned); batch-2 (Phase 3, T8-T15) at e490767 (returned); batch-3 (Phase 4, T16-T21) at c3784e6
 **Walked:** none
 
 ---
