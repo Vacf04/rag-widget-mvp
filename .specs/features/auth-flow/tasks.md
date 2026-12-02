@@ -436,10 +436,10 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Uses `useForm` with `zodResolver(registerSchema)` and `mode: 'onTouched'`
-- [ ] Validates empty name, invalid email, password < 8 chars, and mismatched `confirmPassword` on blur without submitting; disables button while submitting; renders server error; links to `/login`
-- [ ] RTL tests in `register-form.spec.tsx` pass (at least 4 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Uses `useForm` with `zodResolver(registerSchema)` and `mode: 'onTouched'`
+- [x] Validates empty name, invalid email, password < 8 chars, and mismatched `confirmPassword` on blur without submitting; disables button while submitting; renders server error; links to `/login`
+- [x] RTL tests in `register-form.spec.tsx` pass (at least 4 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
