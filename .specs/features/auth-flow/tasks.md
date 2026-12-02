@@ -177,13 +177,13 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] `register()` normalizes email, hashes password, generates unique `publicKey`, inserts tenant, maps duplicate email / Postgres `23505` to `ConflictException('E-mail já cadastrado')`, returns `{ accessToken }`
-- [ ] `login()` verifies normalized email + password, throws `UnauthorizedException('Credenciais inválidas')` on failure, returns `{ accessToken }`
-- [ ] `getMe()` returns `{ id, name, email, publicKey, createdAt }` without `passwordHash` or throws `UnauthorizedException` if missing
-- [ ] `updateMe()` updates `name`/`email`, checks email uniqueness (`409`), validates `currentPassword` (`400` if missing, `401` if wrong) when `newPassword` is provided
-- [ ] `deleteMe()` deletes tenant row, removes `uploads/<tenantId>/` ignoring `ENOENT`, returns `{ deleted: true }`
-- [ ] Unit tests in `auth.service.spec.ts` pass (at least 12 tests)
-- [ ] Gate check passes: `cd backend && npm test`
+- [x] `register()` normalizes email, hashes password, generates unique `publicKey`, inserts tenant, maps duplicate email / Postgres `23505` to `ConflictException('E-mail já cadastrado')`, returns `{ accessToken }`
+- [x] `login()` verifies normalized email + password, throws `UnauthorizedException('Credenciais inválidas')` on failure, returns `{ accessToken }`
+- [x] `getMe()` returns `{ id, name, email, publicKey, createdAt }` without `passwordHash` or throws `UnauthorizedException` if missing
+- [x] `updateMe()` updates `name`/`email`, checks email uniqueness (`409`), validates `currentPassword` (`400` if missing, `401` if wrong) when `newPassword` is provided
+- [x] `deleteMe()` deletes tenant row, removes `uploads/<tenantId>/` ignoring `ENOENT`, returns `{ deleted: true }`
+- [x] Unit tests in `auth.service.spec.ts` pass (at least 12 tests)
+- [x] Gate check passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
