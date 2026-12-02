@@ -477,12 +477,12 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Default `frontend/src/app/page.tsx` removed so `/` resolves cleanly to `(dashboard)/page.tsx`
-- [ ] `(dashboard)/layout.tsx` redirects to `/login` when `getCurrentTenant()` returns `null` and renders `UserMenu` when authenticated
-- [ ] `(auth)/layout.tsx` redirects to `/` when `getCurrentTenant()` returns a tenant
-- [ ] `(dashboard)/page.tsx` displays tenant `name`, `email`, and `publicKey`
-- [ ] Unit tests in `frontend/src/app/(dashboard)/layout.spec.tsx` pass (at least 3 tests)
-- [ ] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Default `frontend/src/app/page.tsx` removed so `/` resolves cleanly to `(dashboard)/page.tsx`
+- [x] `(dashboard)/layout.tsx` redirects to `/login` when `getCurrentTenant()` returns `null` and renders `UserMenu` when authenticated
+- [x] `(auth)/layout.tsx` redirects to `/` when `getCurrentTenant()` returns a tenant
+- [x] `(dashboard)/page.tsx` displays tenant `name`, `email`, and `publicKey`
+- [x] Unit tests in `frontend/src/app/(dashboard)/layout.spec.tsx` pass (at least 3 tests)
+- [x] Gate check passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
