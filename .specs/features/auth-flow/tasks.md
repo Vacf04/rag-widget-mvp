@@ -201,11 +201,11 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] All 5 routes return via `ApiResponseUtil.success(...)` with exact status codes (`201` register, `200` others) and never set cookies
-- [ ] `@Throttle({ default: { limit: 5, ttl: 60_000 } })` applied to `register` and `login`
-- [ ] `AuthModule` imported in `AppModule` and exports `JwtAuthGuard` and `JwtModule`
-- [ ] Unit tests in `auth.controller.spec.ts` pass (at least 5 tests)
-- [ ] Gate check passes: `cd backend && npm test`
+- [x] All 5 routes return via `ApiResponseUtil.success(...)` with exact status codes (`201` register, `200` others) and never set cookies
+- [x] `@Throttle({ default: { limit: 5, ttl: 60_000 } })` applied to `register` and `login`
+- [x] `AuthModule` imported in `AppModule` and exports `JwtAuthGuard` and `JwtModule`
+- [x] Unit tests in `auth.controller.spec.ts` pass (at least 5 tests)
+- [x] Gate check passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick

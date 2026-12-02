@@ -7,6 +7,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { type EnvConfig, validateEnv } from './common/config/env.config.js';
 import { DatabaseModule } from './infra/database/database.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { DatabaseModule } from './infra/database/database.module.js';
       }),
     }),
     DatabaseModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [
