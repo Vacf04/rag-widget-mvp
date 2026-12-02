@@ -223,13 +223,13 @@ T15 → T16 → T17 → T18 → T19 → T20 → T21
 
 **Done when**:
 
-- [ ] Covers `POST /auth/register` (`201`, no `Set-Cookie`, 24h JWT, `409` duplicate, `400` validation)
-- [ ] Covers `POST /auth/login` (`200`, no `Set-Cookie`, `401` invalid credentials)
-- [ ] Covers `GET /auth/me` (`200` without `passwordHash`, `401` missing/invalid token)
-- [ ] Covers `PUT /auth/me` (`200` profile update, `200` password update, `400` missing `currentPassword`, `401` wrong `currentPassword`, `409` duplicate email)
-- [ ] Covers `DELETE /auth/me` (`200` `{ deleted: true }` and subsequent replay of JWT returning `401`)
-- [ ] Covers rate limit `429` after 5 requests on `/auth/login`
-- [ ] Gate check passes: `cd backend && npm test && npm run test:e2e`
+- [x] Covers `POST /auth/register` (`201`, no `Set-Cookie`, 24h JWT, `409` duplicate, `400` validation)
+- [x] Covers `POST /auth/login` (`200`, no `Set-Cookie`, `401` invalid credentials)
+- [x] Covers `GET /auth/me` (`200` without `passwordHash`, `401` missing/invalid token)
+- [x] Covers `PUT /auth/me` (`200` profile update, `200` password update, `400` missing `currentPassword`, `401` wrong `currentPassword`, `409` duplicate email)
+- [x] Covers `DELETE /auth/me` (`200` `{ deleted: true }` and subsequent replay of JWT returning `401`)
+- [x] Covers rate limit `429` after 5 requests on `/auth/login`
+- [x] Gate check passes: `cd backend && npm test && npm run test:e2e`
 
 **Tests**: e2e
 **Gate**: full
