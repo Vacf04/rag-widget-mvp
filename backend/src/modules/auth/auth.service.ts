@@ -14,7 +14,9 @@ import { join } from 'node:path';
 import type { EnvConfig } from '../../common/config/env.config.js';
 import { DRIZZLE_DB, type DrizzleDb } from '../../infra/database/database.module.js';
 import { tenants } from '../../infra/database/schema.js';
-import type { LoginDto, RegisterDto, UpdateMeDto } from './dto/auth.dto.js';
+import type { LoginDto } from './dto/login.dto.js';
+import type { RegisterDto } from './dto/register.dto.js';
+import type { UpdateMeDto } from './dto/update-me.dto.js';
 import type {
   AuthTokenPayload,
   DeleteAccountResult,

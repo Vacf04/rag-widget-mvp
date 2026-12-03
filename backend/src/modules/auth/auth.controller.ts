@@ -7,14 +7,16 @@ import {
   HttpStatus,
   Post,
   Put,
-  UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
+import { Public } from '../../common/decorators/public.decorator.js';
 import type { ApiResponse } from '../../common/interfaces/api-response.interface.js';
 import { ApiResponseUtil } from '../../common/utils/response.util.js';
 import { AuthService } from './auth.service.js';
-import { LoginDto, RegisterDto, UpdateMeDto } from './dto/auth.dto.js';
-import { CurrentTenant, JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { CurrentTenant } from './decorators/current-tenant.decorator.js';
+import { LoginDto } from './dto/login.dto.js';
+import { RegisterDto } from './dto/register.dto.js';
+import { UpdateMeDto } from './dto/update-me.dto.js';
 import type {
   AuthenticatedTenant,
   AuthTokenPayload,
@@ -26,6 +28,7 @@ import type {
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @Public()
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
@@ -40,6 +43,7 @@ export class AuthController {
     );
   }
 
+  @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
@@ -53,7 +57,6 @@ export class AuthController {
   }
 
   @Get('me')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
   async getMe(
     @CurrentTenant() tenant: AuthenticatedTenant,
@@ -67,7 +70,6 @@ export class AuthController {
   }
 
   @Put('me')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
   async updateMe(
     @CurrentTenant() tenant: AuthenticatedTenant,
@@ -82,7 +84,6 @@ export class AuthController {
   }
 
   @Delete('me')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
   async deleteMe(
     @CurrentTenant() tenant: AuthenticatedTenant,

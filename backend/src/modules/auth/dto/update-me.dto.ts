@@ -11,37 +11,6 @@ import {
 const trimString = ({ value }: { value: unknown }): unknown =>
   typeof value === 'string' ? value.trim() : value;
 
-export class RegisterDto {
-  @Transform(trimString)
-  @IsString()
-  @IsNotEmpty()
-  @MinLength(1)
-  @MaxLength(120)
-  name: string;
-
-  @Transform(trimString)
-  @IsEmail()
-  @MaxLength(255)
-  email: string;
-
-  @IsString()
-  @MinLength(8)
-  @MaxLength(128)
-  password: string;
-}
-
-export class LoginDto {
-  @Transform(trimString)
-  @IsEmail()
-  @MaxLength(255)
-  email: string;
-
-  @IsString()
-  @MinLength(1)
-  @MaxLength(128)
-  password: string;
-}
-
 export class UpdateMeDto {
   @Transform(trimString)
   @IsString()

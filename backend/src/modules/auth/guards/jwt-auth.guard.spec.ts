@@ -1,4 +1,5 @@
 import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import type { DrizzleDb } from '../../../infra/database/database.module.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
@@ -13,9 +14,17 @@ function createMockContext(headers: Record<string, string | undefined>) {
     switchToHttp: () => ({
       getRequest: () => request,
     }),
+    getHandler: () => ({}),
+    getClass: () => ({}),
   } as unknown as ExecutionContext;
 
   return { context, request };
+}
+
+function createMockReflector(isPublic = false): Reflector {
+  return {
+    getAllAndOverride: vi.fn().mockReturnValue(isPublic),
+  } as unknown as Reflector;
 }
 
 function createMockDb(rows: Array<{ id: string; email: string }>) {
@@ -33,6 +42,16 @@ function createMockDb(rows: Array<{ id: string; email: string }>) {
 }
 
 describe('JwtAuthGuard', () => {
+  it('allows access without token when route is marked as @Public()', async () => {
+    const jwtService = { verifyAsync: vi.fn() } as unknown as JwtService;
+    const { db } = createMockDb([]);
+    const guard = new JwtAuthGuard(jwtService, db, createMockReflector(true));
+    const { context } = createMockContext({});
+
+    await expect(guard.canActivate(context)).resolves.toBe(true);
+    expect(jwtService.verifyAsync).not.toHaveBeenCalled();
+  });
+
   it('attaches tenant to request and returns true for a valid Bearer JWT of an existing tenant', async () => {
     const jwtService = {
       verifyAsync: vi.fn().mockResolvedValue({
@@ -41,7 +60,7 @@ describe('JwtAuthGuard', () => {
       }),
     } as unknown as JwtService;
     const { db } = createMockDb([{ id: 'tenant-1', email: 'admin@acme.com' }]);
-    const guard = new JwtAuthGuard(jwtService, db);
+    const guard = new JwtAuthGuard(jwtService, db, createMockReflector(false));
     const { context, request } = createMockContext({
       authorization: 'Bearer valid-jwt-token',
     });
@@ -56,7 +75,7 @@ describe('JwtAuthGuard', () => {
   it('throws UnauthorizedException when Authorization header is missing', async () => {
     const jwtService = { verifyAsync: vi.fn() } as unknown as JwtService;
     const { db } = createMockDb([]);
-    const guard = new JwtAuthGuard(jwtService, db);
+    const guard = new JwtAuthGuard(jwtService, db, createMockReflector(false));
     const { context } = createMockContext({});
 
     await expect(guard.canActivate(context)).rejects.toThrow(
@@ -67,7 +86,7 @@ describe('JwtAuthGuard', () => {
   it('throws UnauthorizedException when Authorization header is not Bearer', async () => {
     const jwtService = { verifyAsync: vi.fn() } as unknown as JwtService;
     const { db } = createMockDb([]);
-    const guard = new JwtAuthGuard(jwtService, db);
+    const guard = new JwtAuthGuard(jwtService, db, createMockReflector(false));
     const { context } = createMockContext({
       authorization: 'Basic abc123',
     });
@@ -82,7 +101,7 @@ describe('JwtAuthGuard', () => {
       verifyAsync: vi.fn().mockRejectedValue(new Error('jwt expired')),
     } as unknown as JwtService;
     const { db } = createMockDb([]);
-    const guard = new JwtAuthGuard(jwtService, db);
+    const guard = new JwtAuthGuard(jwtService, db, createMockReflector(false));
     const { context } = createMockContext({
       authorization: 'Bearer expired-token',
     });
@@ -100,7 +119,7 @@ describe('JwtAuthGuard', () => {
       }),
     } as unknown as JwtService;
     const { db } = createMockDb([]);
-    const guard = new JwtAuthGuard(jwtService, db);
+    const guard = new JwtAuthGuard(jwtService, db, createMockReflector(false));
     const { context } = createMockContext({
       authorization: 'Bearer valid-token-for-deleted-tenant',
     });

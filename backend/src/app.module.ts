@@ -8,6 +8,7 @@ import { AppService } from './app.service.js';
 import { type EnvConfig, validateEnv } from './common/config/env.config.js';
 import { DatabaseModule } from './infra/database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
 
 @Module({
   imports: [
@@ -42,6 +43,10 @@ import { AuthModule } from './modules/auth/auth.module.js';
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
     },
   ],
 })

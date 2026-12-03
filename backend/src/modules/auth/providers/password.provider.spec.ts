@@ -7,12 +7,12 @@ describe('PasswordProvider', () => {
     provider = new PasswordProvider();
   });
 
-  it('generates unique salted hashes in <saltHex>:<keyHex> format', async () => {
+  it('generates unique salted bcrypt hashes', async () => {
     const hashA = await provider.hash('Secret123!');
     const hashB = await provider.hash('Secret123!');
 
-    expect(hashA).toMatch(/^[0-9a-f]{32}:[0-9a-f]{128}$/);
-    expect(hashB).toMatch(/^[0-9a-f]{32}:[0-9a-f]{128}$/);
+    expect(hashA).toMatch(/^\$2[aby]\$10\$.{53}$/);
+    expect(hashB).toMatch(/^\$2[aby]\$10\$.{53}$/);
     expect(hashA).not.toBe(hashB);
   });
 

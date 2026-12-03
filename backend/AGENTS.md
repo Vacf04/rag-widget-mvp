@@ -70,5 +70,8 @@ Cada módulo em `src/modules/<modulo>/` segue a estrutura interna:
    - Jobs devem ser **idempotentes** (ao reprocessar um documento, limpar chunks antigos antes de inserir novos) e usar `attempts` + backoff exponencial.
    - Manter o modelo `@huggingface/transformers` carregado como singleton em memória.
    - Na busca vetorial (`pgvector`), filtrar por `tenantId`, aplicar threshold mínimo de similaridade e instruir o LLM a responder apenas com base no contexto recuperado.
-10. **Testes (Vitest):** unitários co-locados (`*.spec.ts` junto do arquivo em `src/`).
+10. **Testes (Vitest):**
+    - Unitários co-locados (`*.spec.ts` em `src/`) focados em alto retorno: **services** (regras de negócio, erros e isolamento por `tenantId`), **workers/processors** (idempotência, chunking, transições de status), **guards/filters/pipes/interceptors** customizados e **providers/utils** com lógica real.
+    - **E2E (`test/*.e2e-spec.ts`):** fluxos críticos ponta a ponta (HTTP → `ValidationPipe` → Guards → Controller → Service → Banco → `AllExceptionsFilter`).
+    - **Evitar ruído:** não criar specs para DTOs simples (apenas se houver `@Transform`/`@ValidateIf`/validator customizado), controllers finos já cobertos por E2E, modules, schemas ou interfaces.
 11. **Nomenclatura:** arquivos e pastas em `kebab-case` (`*.module.ts`, `*.controller.ts`, `*.service.ts`, `*.processor.ts`).

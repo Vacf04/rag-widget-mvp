@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 3,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "spec_deviation::hash password before checking duplicate email on register and return generic http 400 to prevent enumeration and timing leaks",
+      "text": "Hash password before checking duplicate email on register and return generic HTTP 400 to prevent enumeration and timing leaks",
+      "signal": "spec_deviation",
+      "scope": "backend/auth",
+      "status": "candidate",
+      "features": [
+        "auth-flow"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "AUTH-01 AC 2 / C2 / C21 (backend/auth)"
+      ],
+      "created": "2026-12-02T20:22:44Z",
+      "last_seen": "2026-12-02T20:22:44Z"
+    },
+    {
+      "id": "L-002",
+      "key": "weak_test::verify jwt signature sub claim and exact ttl exp iat in auth e2e tests instead of asserting only typeof token string",
+      "text": "Verify JWT signature, sub claim, and exact TTL (exp - iat) in auth E2E tests instead of asserting only typeof token === string",
+      "signal": "weak_test",
+      "scope": "backend/auth",
+      "status": "candidate",
+      "features": [
+        "auth-flow"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "backend/test/auth.e2e-spec.ts / C6 (backend/auth)"
+      ],
+      "created": "2026-12-02T20:22:44Z",
+      "last_seen": "2026-12-02T20:22:44Z"
+    }
+  ]
+}
