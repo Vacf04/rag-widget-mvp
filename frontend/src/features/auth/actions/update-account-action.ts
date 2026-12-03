@@ -2,34 +2,38 @@
 
 import { revalidatePath } from 'next/cache';
 import { apiClient } from '@/lib/api-client';
+import type { ActionResponse } from '@/types/api';
 import {
   updateAccountSchema,
   type UpdateAccountFormValues,
 } from '@/features/auth/schemas/auth-schemas';
-import type { AuthActionResult, TenantProfile } from '@/features/auth/types';
-import { getAuthToken } from '@/features/auth/utils/session';
-
-const NETWORK_ERROR_MESSAGE =
-  'Não foi possível conectar ao servidor. Tente novamente.';
+import type { TenantProfile } from '@/features/auth/types';
+import { getAuthToken } from '@/features/auth/utils/auth-cookies';
 
 export async function updateAccountAction(
   values: UpdateAccountFormValues,
-): Promise<AuthActionResult<TenantProfile>> {
+): Promise<ActionResponse<TenantProfile>> {
   const parsed = updateAccountSchema.safeParse(values);
 
   if (!parsed.success) {
+    const message = parsed.error.issues[0]?.message ?? 'Dados inválidos.';
     return {
       success: false,
-      message: parsed.error.issues[0]?.message ?? 'Dados inválidos.',
+      message,
+      error: message,
+      data: null,
     };
   }
 
   const token = await getAuthToken();
 
   if (!token) {
+    const message = 'Sessão expirada. Faça login novamente.';
     return {
       success: false,
-      message: 'Sessão expirada. Faça login novamente.',
+      message,
+      error: message,
+      data: null,
     };
   }
 
@@ -48,31 +52,28 @@ export async function updateAccountAction(
     payload.newPassword = parsed.data.newPassword;
   }
 
-  try {
-    const response = await apiClient<TenantProfile>('/auth/me', {
-      method: 'PUT',
-      token,
-      body: payload,
-    });
+  const response = await apiClient<TenantProfile>('/auth/me', {
+    method: 'PUT',
+    token,
+    body: payload,
+  });
 
-    if (!response.success || !response.data) {
-      return {
-        success: false,
-        message: response.message || 'Não foi possível atualizar os dados.',
-      };
-    }
-
-    revalidatePath('/', 'layout');
-
-    return {
-      success: true,
-      message: response.message || 'Dados atualizados com sucesso.',
-      data: response.data,
-    };
-  } catch {
+  if (!response.success || !response.data) {
+    const message = response.message || 'Não foi possível atualizar os dados.';
     return {
       success: false,
-      message: NETWORK_ERROR_MESSAGE,
+      message,
+      error: response.error ?? message,
+      data: null,
     };
   }
+
+  revalidatePath('/', 'layout');
+
+  return {
+    success: true,
+    message: response.message || 'Dados atualizados com sucesso.',
+    error: null,
+    data: response.data,
+  };
 }

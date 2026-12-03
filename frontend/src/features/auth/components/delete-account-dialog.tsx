@@ -45,7 +45,11 @@ export function DeleteAccountDialog() {
       const result = await deleteAccountAction();
 
       if (result && !result.success) {
-        setErrorMessage(result.message);
+        const fallback =
+          typeof result.error === 'string'
+            ? result.error
+            : 'Não foi possível excluir a conta.';
+        setErrorMessage(result.message || fallback);
       }
     });
   };

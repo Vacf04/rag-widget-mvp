@@ -1,7 +1,7 @@
 import { MessageSquare } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { getCurrentTenant } from '@/features/auth/utils/session';
+import { getCurrentTenant } from '@/features/auth/services/get-current-tenant';
 
 interface AuthLayoutProps {
   children: ReactNode;

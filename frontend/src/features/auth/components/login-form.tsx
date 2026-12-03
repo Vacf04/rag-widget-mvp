@@ -43,7 +43,9 @@ export function LoginForm() {
     const result = await loginAction(values);
 
     if (result && !result.success) {
-      setServerError(result.message);
+      const fallback =
+        typeof result.error === 'string' ? result.error : 'Erro ao entrar.';
+      setServerError(result.message || fallback);
     }
   };
 

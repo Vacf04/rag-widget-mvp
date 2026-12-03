@@ -86,13 +86,22 @@ describe('loginAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'Credenciais inválidas',
+      error: 'Unauthorized',
+      data: null,
     });
     expect(mockCookieStore.set).not.toHaveBeenCalled();
     expect(mockRedirect).not.toHaveBeenCalled();
   });
 
-  it('returns network error message without setting cookie when API call throws', async () => {
-    mockApiClient.mockRejectedValueOnce(new Error('ECONNREFUSED'));
+  it('returns network error message without setting cookie when apiClient returns 503', async () => {
+    mockApiClient.mockResolvedValueOnce({
+      success: false,
+      status: 503,
+      message: 'Não foi possível conectar ao servidor. Tente novamente.',
+      error: 'NETWORK_ERROR',
+      data: null,
+      meta: null,
+    });
 
     const result = await loginAction({
       email: 'acme@example.com',
@@ -102,6 +111,8 @@ describe('loginAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'Não foi possível conectar ao servidor. Tente novamente.',
+      error: 'NETWORK_ERROR',
+      data: null,
     });
     expect(mockCookieStore.set).not.toHaveBeenCalled();
     expect(mockRedirect).not.toHaveBeenCalled();

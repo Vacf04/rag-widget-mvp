@@ -2,51 +2,44 @@
 
 import { redirect } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
+import type { ActionResponse } from '@/types/api';
 import {
   loginSchema,
   type LoginFormValues,
 } from '@/features/auth/schemas/auth-schemas';
-import type { AuthActionResult, AuthTokenPayload } from '@/features/auth/types';
-import { setAuthCookie } from '@/features/auth/utils/session';
-
-const NETWORK_ERROR_MESSAGE =
-  'Não foi possível conectar ao servidor. Tente novamente.';
+import type { AuthTokenPayload } from '@/features/auth/types';
+import { setAuthCookie } from '@/features/auth/utils/auth-cookies';
 
 export async function loginAction(
   values: LoginFormValues,
-): Promise<AuthActionResult> {
+): Promise<ActionResponse> {
   const parsed = loginSchema.safeParse(values);
 
   if (!parsed.success) {
+    const message = parsed.error.issues[0]?.message ?? 'Dados inválidos.';
     return {
       success: false,
-      message: parsed.error.issues[0]?.message ?? 'Dados inválidos.',
+      message,
+      error: message,
+      data: null,
     };
   }
 
-  let accessToken: string;
+  const response = await apiClient<AuthTokenPayload>('/auth/login', {
+    method: 'POST',
+    body: parsed.data,
+  });
 
-  try {
-    const response = await apiClient<AuthTokenPayload>('/auth/login', {
-      method: 'POST',
-      body: parsed.data,
-    });
-
-    if (!response.success || !response.data?.accessToken) {
-      return {
-        success: false,
-        message: response.message || 'Credenciais inválidas',
-      };
-    }
-
-    accessToken = response.data.accessToken;
-    await setAuthCookie(accessToken);
-  } catch {
+  if (!response.success || !response.data?.accessToken) {
+    const message = response.message || 'Credenciais inválidas';
     return {
       success: false,
-      message: NETWORK_ERROR_MESSAGE,
+      message,
+      error: response.error ?? message,
+      data: null,
     };
   }
 
+  await setAuthCookie(response.data.accessToken);
   redirect('/');
 }

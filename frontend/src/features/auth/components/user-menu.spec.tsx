@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthProvider } from '@/features/auth/contexts/auth-context';
 import { UserMenu } from './user-menu';
 
 const { logoutActionMock } = vi.hoisted(() => ({
@@ -9,6 +10,14 @@ const { logoutActionMock } = vi.hoisted(() => ({
 vi.mock('@/features/auth/actions/logout-action', () => ({
   logoutAction: logoutActionMock,
 }));
+
+const mockTenant = {
+  id: 'tenant-1',
+  name: 'Acme Ltda',
+  email: 'contato@acme.com',
+  publicKey: 'pk_123456',
+  createdAt: '2026-12-02T00:00:00.000Z',
+};
 
 function openDropdownMenu(trigger: HTMLElement) {
   fireEvent.pointerDown(trigger, {
@@ -23,8 +32,12 @@ describe('UserMenu', () => {
     vi.clearAllMocks();
   });
 
-  it('displays tenant name and email on the menu trigger', () => {
-    render(<UserMenu name="Acme Ltda" email="contato@acme.com" />);
+  it('displays tenant name and email from AuthContext on the menu trigger', () => {
+    render(
+      <AuthProvider initialTenant={mockTenant}>
+        <UserMenu />
+      </AuthProvider>,
+    );
 
     expect(screen.getByText('Acme Ltda')).toBeInTheDocument();
     expect(screen.getByText('contato@acme.com')).toBeInTheDocument();
@@ -33,7 +46,11 @@ describe('UserMenu', () => {
   it('renders Meus dados link and invokes logoutAction on Sair', async () => {
     logoutActionMock.mockResolvedValue(undefined);
 
-    render(<UserMenu name="Acme Ltda" email="contato@acme.com" />);
+    render(
+      <AuthProvider initialTenant={mockTenant}>
+        <UserMenu />
+      </AuthProvider>,
+    );
 
     const trigger = screen.getByRole('button');
     openDropdownMenu(trigger);

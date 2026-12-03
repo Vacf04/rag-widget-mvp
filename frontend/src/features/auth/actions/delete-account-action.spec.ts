@@ -70,20 +70,31 @@ describe('deleteAccountAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'Erro ao excluir conta',
+      error: 'Internal Server Error',
+      data: null,
     });
     expect(mockCookieStore.delete).not.toHaveBeenCalled();
     expect(mockRedirect).not.toHaveBeenCalled();
   });
 
-  it('returns network error without clearing cookie when API call throws', async () => {
+  it('returns network error without clearing cookie when apiClient returns 503', async () => {
     mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
-    mockApiClient.mockRejectedValueOnce(new Error('Network down'));
+    mockApiClient.mockResolvedValueOnce({
+      success: false,
+      status: 503,
+      message: 'Não foi possível conectar ao servidor. Tente novamente.',
+      error: 'NETWORK_ERROR',
+      data: null,
+      meta: null,
+    });
 
     const result = await deleteAccountAction();
 
     expect(result).toEqual({
       success: false,
       message: 'Não foi possível conectar ao servidor. Tente novamente.',
+      error: 'NETWORK_ERROR',
+      data: null,
     });
     expect(mockCookieStore.delete).not.toHaveBeenCalled();
     expect(mockRedirect).not.toHaveBeenCalled();
@@ -97,6 +108,8 @@ describe('deleteAccountAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'Sessão expirada. Faça login novamente.',
+      error: 'Sessão expirada. Faça login novamente.',
+      data: null,
     });
     expect(mockApiClient).not.toHaveBeenCalled();
     expect(mockCookieStore.delete).not.toHaveBeenCalled();

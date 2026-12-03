@@ -13,9 +13,3 @@ export interface TenantProfile {
 export interface DeleteAccountResult {
   deleted: true;
 }
-
-export interface AuthActionResult<T = null> {
-  success: boolean;
-  message: string;
-  data?: T;
-}

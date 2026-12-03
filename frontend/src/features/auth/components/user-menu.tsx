@@ -13,14 +13,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { logoutAction } from '@/features/auth/actions/logout-action';
+import { useAuth } from '@/features/auth/contexts/auth-context';
 
-interface UserMenuProps {
-  name: string;
-  email: string;
-}
-
-export function UserMenu({ name, email }: UserMenuProps) {
+export function UserMenu() {
+  const { tenant } = useAuth();
   const [isPending, startTransition] = useTransition();
+  const { name, email } = tenant;
 
   const handleLogout = () => {
     startTransition(async () => {

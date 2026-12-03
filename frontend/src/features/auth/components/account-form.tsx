@@ -16,22 +16,19 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { updateAccountAction } from '@/features/auth/actions/update-account-action';
+import { useAuth } from '@/features/auth/contexts/auth-context';
 import {
   updateAccountSchema,
   type UpdateAccountFormValues,
 } from '@/features/auth/schemas/auth-schemas';
-
-interface AccountFormProps {
-  initialName: string;
-  initialEmail: string;
-}
 
 interface FeedbackState {
   type: 'success' | 'error';
   message: string;
 }
 
-export function AccountForm({ initialName, initialEmail }: AccountFormProps) {
+export function AccountForm() {
+  const { tenant, setTenant } = useAuth();
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
 
   const {
@@ -43,8 +40,8 @@ export function AccountForm({ initialName, initialEmail }: AccountFormProps) {
     resolver: zodResolver(updateAccountSchema),
     mode: 'onTouched',
     defaultValues: {
-      name: initialName,
-      email: initialEmail,
+      name: tenant.name,
+      email: tenant.email,
       currentPassword: '',
       newPassword: '',
       confirmNewPassword: '',
@@ -56,8 +53,16 @@ export function AccountForm({ initialName, initialEmail }: AccountFormProps) {
     const result = await updateAccountAction(values);
 
     if (!result.success) {
-      setFeedback({ type: 'error', message: result.message });
+      const fallback =
+        typeof result.error === 'string'
+          ? result.error
+          : 'Não foi possível atualizar os dados.';
+      setFeedback({ type: 'error', message: result.message || fallback });
       return;
+    }
+
+    if (result.data) {
+      setTenant(result.data);
     }
 
     reset({

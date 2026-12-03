@@ -65,6 +65,7 @@ describe('updateAccountAction', () => {
     expect(result).toEqual({
       success: true,
       message: 'Perfil atualizado com sucesso',
+      error: null,
       data: updatedTenant,
     });
   });
@@ -112,6 +113,8 @@ describe('updateAccountAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'Sessão expirada. Faça login novamente.',
+      error: 'Sessão expirada. Faça login novamente.',
+      data: null,
     });
     expect(mockApiClient).not.toHaveBeenCalled();
     expect(mockRevalidatePath).not.toHaveBeenCalled();
@@ -136,13 +139,22 @@ describe('updateAccountAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'E-mail já cadastrado',
+      error: 'Conflict',
+      data: null,
     });
     expect(mockRevalidatePath).not.toHaveBeenCalled();
   });
 
-  it('returns network error message when API call throws', async () => {
+  it('returns network error message when apiClient returns 503', async () => {
     mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
-    mockApiClient.mockRejectedValueOnce(new Error('Network down'));
+    mockApiClient.mockResolvedValueOnce({
+      success: false,
+      status: 503,
+      message: 'Não foi possível conectar ao servidor. Tente novamente.',
+      error: 'NETWORK_ERROR',
+      data: null,
+      meta: null,
+    });
 
     const result = await updateAccountAction({
       name: 'Acme Updated',
@@ -152,6 +164,8 @@ describe('updateAccountAction', () => {
     expect(result).toEqual({
       success: false,
       message: 'Não foi possível conectar ao servidor. Tente novamente.',
+      error: 'NETWORK_ERROR',
+      data: null,
     });
     expect(mockRevalidatePath).not.toHaveBeenCalled();
   });

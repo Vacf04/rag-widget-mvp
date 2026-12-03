@@ -45,7 +45,11 @@ export function RegisterForm() {
     const result = await registerAction(values);
 
     if (result && !result.success) {
-      setServerError(result.message);
+      const fallback =
+        typeof result.error === 'string'
+          ? result.error
+          : 'Erro ao criar conta.';
+      setServerError(result.message || fallback);
     }
   };
 

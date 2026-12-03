@@ -12,9 +12,10 @@ const { getCurrentTenantMock, redirectMock } = vi.hoisted(() => ({
 
 vi.mock('next/navigation', () => ({
   redirect: redirectMock,
+  usePathname: () => '/',
 }));
 
-vi.mock('@/features/auth/utils/session', () => ({
+vi.mock('@/features/auth/services/get-current-tenant', () => ({
   getCurrentTenant: getCurrentTenantMock,
 }));
 

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthProvider } from '@/features/auth/contexts/auth-context';
 import { AccountForm } from './account-form';
 
 const { updateAccountActionMock } = vi.hoisted(() => ({
@@ -10,12 +11,28 @@ vi.mock('@/features/auth/actions/update-account-action', () => ({
   updateAccountAction: updateAccountActionMock,
 }));
 
+const mockTenant = {
+  id: 'tenant-1',
+  name: 'Acme Ltda',
+  email: 'contato@acme.com',
+  publicKey: 'pk_123',
+  createdAt: '2026-12-02T00:00:00.000Z',
+};
+
+function renderAccountForm() {
+  return render(
+    <AuthProvider initialTenant={mockTenant}>
+      <AccountForm />
+    </AuthProvider>,
+  );
+}
+
 describe('AccountForm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('pre-fills tenant data and submits updates with success feedback', async () => {
+  it('pre-fills tenant data from AuthContext and submits updates with success feedback', async () => {
     updateAccountActionMock.mockResolvedValue({
       success: true,
       message: 'Dados atualizados com sucesso.',
@@ -28,9 +45,7 @@ describe('AccountForm', () => {
       },
     });
 
-    render(
-      <AccountForm initialName="Acme Ltda" initialEmail="contato@acme.com" />,
-    );
+    renderAccountForm();
 
     const nameInput = screen.getByLabelText('Nome da empresa');
     const emailInput = screen.getByLabelText('E-mail');
@@ -54,9 +69,7 @@ describe('AccountForm', () => {
   });
 
   it('validates fields onTouched on blur without submitting', async () => {
-    render(
-      <AccountForm initialName="Acme Ltda" initialEmail="contato@acme.com" />,
-    );
+    renderAccountForm();
 
     const emailInput = screen.getByLabelText('E-mail');
     fireEvent.change(emailInput, { target: { value: 'email-invalido' } });
@@ -74,9 +87,7 @@ describe('AccountForm', () => {
       message: 'Senha atual incorreta',
     });
 
-    render(
-      <AccountForm initialName="Acme Ltda" initialEmail="contato@acme.com" />,
-    );
+    renderAccountForm();
 
     fireEvent.change(screen.getByLabelText('Senha atual'), {
       target: { value: 'SenhaErrada1' },

@@ -1,7 +1,5 @@
 import { Building2, KeyRound, Mail } from 'lucide-react';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -9,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { getCurrentTenant } from '@/features/auth/utils/session';
+import { getCurrentTenant } from '@/features/auth/services/get-current-tenant';
 
 export default async function DashboardPage() {
   const tenant = await getCurrentTenant();
@@ -20,19 +18,13 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Visão geral
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Dados da sua empresa e chave pública do widget.
-          </p>
-        </div>
-
-        <Button asChild variant="outline" className="w-full sm:w-auto">
-          <Link href="/account">Meus dados</Link>
-        </Button>
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          Visão geral
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Dados da sua empresa e chave pública do widget.
+        </p>
       </div>
 
       <Card>

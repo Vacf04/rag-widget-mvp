@@ -2,45 +2,41 @@
 
 import { redirect } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
-import type {
-  AuthActionResult,
-  DeleteAccountResult,
-} from '@/features/auth/types';
-import { clearAuthCookie, getAuthToken } from '@/features/auth/utils/session';
+import type { ActionResponse } from '@/types/api';
+import type { DeleteAccountResult } from '@/features/auth/types';
+import {
+  clearAuthCookie,
+  getAuthToken,
+} from '@/features/auth/utils/auth-cookies';
 
-const NETWORK_ERROR_MESSAGE =
-  'Não foi possível conectar ao servidor. Tente novamente.';
-
-export async function deleteAccountAction(): Promise<AuthActionResult> {
+export async function deleteAccountAction(): Promise<ActionResponse> {
   const token = await getAuthToken();
 
   if (!token) {
+    const message = 'Sessão expirada. Faça login novamente.';
     return {
       success: false,
-      message: 'Sessão expirada. Faça login novamente.',
+      message,
+      error: message,
+      data: null,
     };
   }
 
-  try {
-    const response = await apiClient<DeleteAccountResult>('/auth/me', {
-      method: 'DELETE',
-      token,
-    });
+  const response = await apiClient<DeleteAccountResult>('/auth/me', {
+    method: 'DELETE',
+    token,
+  });
 
-    if (!response.success) {
-      return {
-        success: false,
-        message: response.message || 'Não foi possível excluir a conta.',
-      };
-    }
-
-    await clearAuthCookie();
-  } catch {
+  if (!response.success) {
+    const message = response.message || 'Não foi possível excluir a conta.';
     return {
       success: false,
-      message: NETWORK_ERROR_MESSAGE,
+      message,
+      error: response.error ?? message,
+      data: null,
     };
   }
 
+  await clearAuthCookie();
   redirect('/login');
 }
