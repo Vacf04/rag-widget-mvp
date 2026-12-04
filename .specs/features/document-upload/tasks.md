@@ -201,11 +201,11 @@ T29
 
 **Done when**:
 
-- [ ] `PayloadTooLargeException` from multer becomes 413 "Arquivo maior que 10 MB."
-- [ ] Too many files (`Unexpected field` / file count) becomes 400 "Envie no máximo 5 arquivos por vez."
-- [ ] Other errors pass through unchanged
-- [ ] Unit tests pass (≥ 3)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `PayloadTooLargeException` from multer becomes 413 "Arquivo maior que 10 MB."
+- [x] Too many files (`Unexpected field` / file count) becomes 400 "Envie no máximo 5 arquivos por vez."
+- [x] Other errors pass through unchanged
+- [x] Unit tests pass (≥ 3)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
