@@ -650,12 +650,12 @@ T29
 
 **Done when**:
 
-- [ ] Shows file name, label and formatted date per row
-- [ ] `FAILED` row shows its `errorMessage` and "Reprocessar"; other statuses do not show "Reprocessar"
-- [ ] Empty list shows "Nenhum documento enviado ainda."
-- [ ] With a pending document, refreshes after 10 s (fake timers); with none, never refreshes; resumes when re-rendered with a `PENDING` document
-- [ ] Unit tests pass (≥ 6)
-- [ ] Gate passes: frontend `npm test`
+- [x] Shows file name, label and formatted date per row
+- [x] `FAILED` row shows its `errorMessage` and "Reprocessar"; other statuses do not show "Reprocessar"
+- [x] Empty list shows "Nenhum documento enviado ainda."
+- [x] With a pending document, refreshes after 10 s (fake timers); with none, never refreshes; resumes when re-rendered with a `PENDING` document
+- [x] Unit tests pass (≥ 6)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
