@@ -523,10 +523,10 @@ T29
 
 **Done when**:
 
-- [ ] Success revalidates `/documents` and returns the `PENDING` document
-- [ ] Failure returns backend message
-- [ ] Unit tests pass (≥ 2)
-- [ ] Gate passes: frontend `npm test`
+- [x] Success revalidates `/documents` and returns the `PENDING` document
+- [x] Failure returns backend message
+- [x] Unit tests pass (≥ 2)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
