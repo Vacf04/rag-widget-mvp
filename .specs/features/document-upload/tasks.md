@@ -269,11 +269,11 @@ T29
 
 **Done when**:
 
-- [ ] `unpdf` added to `backend/package.json` dependencies
-- [ ] `.txt` and `.md` return the exact UTF-8 text (accents preserved)
-- [ ] A small PDF fixture built in the test returns its text
-- [ ] Unit tests pass (≥ 3)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `unpdf` added to `backend/package.json` dependencies
+- [x] `.txt` and `.md` return the exact UTF-8 text (accents preserved)
+- [x] A small PDF fixture built in the test returns its text
+- [x] Unit tests pass (≥ 3)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
