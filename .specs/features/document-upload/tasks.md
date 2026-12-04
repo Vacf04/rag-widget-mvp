@@ -398,8 +398,8 @@ T29
 
 **Done when**:
 
-- [ ] Config set; `next build` passes
-- [ ] Gate passes: frontend build + lint
+- [x] Config set; `next build` passes
+- [x] Gate passes: frontend build + lint
 
 **Tests**: none
 **Gate**: build
