@@ -155,11 +155,11 @@ T29
 
 **Done when**:
 
-- [ ] `save` writes `UPLOAD_DIR/<tenantId>/<documentId><ext>` and returns that path
-- [ ] `save` never uses the original file name in the path
-- [ ] `remove` deletes the file and resolves when it is already missing
-- [ ] Unit tests (real tmp dir) pass (≥ 4)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `save` writes `UPLOAD_DIR/<tenantId>/<documentId><ext>` and returns that path
+- [x] `save` never uses the original file name in the path
+- [x] `remove` deletes the file and resolves when it is already missing
+- [x] Unit tests (real tmp dir) pass (≥ 4)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
