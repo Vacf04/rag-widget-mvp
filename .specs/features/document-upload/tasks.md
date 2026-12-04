@@ -459,9 +459,9 @@ T29
 
 **Done when**:
 
-- [ ] Returns the `ApiResponse` from `apiClient('/documents')`
-- [ ] Unit tests pass (≥ 2)
-- [ ] Gate passes: frontend `npm test`
+- [x] Returns the `ApiResponse` from `apiClient('/documents')`
+- [x] Unit tests pass (≥ 2)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
