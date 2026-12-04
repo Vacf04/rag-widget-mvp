@@ -479,12 +479,12 @@ T29
 
 **Done when**:
 
-- [ ] Invalid files → error with schema message, no API call
-- [ ] Success → `apiClient('/documents', { method: 'POST', body: FormData })`, revalidates, message "Documentos enviados para processamento."
-- [ ] Backend failure → returns its message
-- [ ] Missing token → "Sessão expirada. Faça login novamente."
-- [ ] Unit tests pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Invalid files → error with schema message, no API call
+- [x] Success → `apiClient('/documents', { method: 'POST', body: FormData })`, revalidates, message "Documentos enviados para processamento."
+- [x] Backend failure → returns its message
+- [x] Missing token → "Sessão expirada. Faça login novamente."
+- [x] Unit tests pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
