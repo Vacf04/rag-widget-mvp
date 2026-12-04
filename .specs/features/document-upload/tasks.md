@@ -291,10 +291,10 @@ T29
 
 **Done when**:
 
-- [ ] `pipeline` is created once across many `embed` calls (mocked in test)
-- [ ] Returns one 384-number array per input, in order, across batches
-- [ ] Unit tests pass (≥ 3)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `pipeline` is created once across many `embed` calls (mocked in test)
+- [x] Returns one 384-number array per input, in order, across batches
+- [x] Unit tests pass (≥ 3)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
