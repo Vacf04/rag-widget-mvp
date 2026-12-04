@@ -111,9 +111,9 @@ T29
 
 **Done when**:
 
-- [ ] `DocumentView` has exactly `id`, `filename`, `status`, `errorMessage`, `createdAt`
-- [ ] `IngestionJobData` is `{ documentId: string; tenantId: string }`
-- [ ] Gate passes: build + lint
+- [x] `DocumentView` has exactly `id`, `filename`, `status`, `errorMessage`, `createdAt`
+- [x] `IngestionJobData` is `{ documentId: string; tenantId: string }`
+- [x] Gate passes: build + lint
 
 **Tests**: none
 **Gate**: build
