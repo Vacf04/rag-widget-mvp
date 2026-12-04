@@ -92,8 +92,8 @@ T29
 
 **Done when**:
 
-- [ ] Constants exported with the values above
-- [ ] Gate passes: build + lint
+- [x] Constants exported with the values above
+- [x] Gate passes: build + lint
 
 **Tests**: none
 **Gate**: build
