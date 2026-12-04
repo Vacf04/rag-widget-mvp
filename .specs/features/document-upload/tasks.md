@@ -583,12 +583,12 @@ T29
 
 **Done when**:
 
-- [ ] Invalid selection shows the schema message and does not call the action
-- [ ] While pending the button is disabled with "Enviando..."
-- [ ] Success clears selection and shows "Documentos enviados para processamento."
-- [ ] Failure shows the backend message and keeps the files
-- [ ] Unit tests pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Invalid selection shows the schema message and does not call the action
+- [x] While pending the button is disabled with "Enviando..."
+- [x] Success clears selection and shows "Documentos enviados para processamento."
+- [x] Failure shows the backend message and keeps the files
+- [x] Unit tests pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
