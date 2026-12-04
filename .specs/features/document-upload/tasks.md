@@ -417,11 +417,11 @@ T29
 
 **Done when**:
 
-- [ ] Labels "Pendente", "Processando", "Pronto", "Falhou"
-- [ ] `hasPendingDocuments` true for any `PENDING`/`PROCESSING`, false otherwise and for `[]`
-- [ ] Date formatted `dd/MM/yyyy HH:mm` with zero padding
-- [ ] Unit tests pass (≥ 5)
-- [ ] Gate passes: frontend `npm test`
+- [x] Labels "Pendente", "Processando", "Pronto", "Falhou"
+- [x] `hasPendingDocuments` true for any `PENDING`/`PROCESSING`, false otherwise and for `[]`
+- [x] Date formatted `dd/MM/yyyy HH:mm` with zero padding
+- [x] Unit tests pass (≥ 5)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
