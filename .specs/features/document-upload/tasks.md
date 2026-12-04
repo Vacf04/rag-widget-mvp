@@ -131,13 +131,13 @@ T29
 
 **Done when**:
 
-- [ ] Throws 400 "Envie ao menos um arquivo." for 0 files
-- [ ] Throws 400 "Envie no máximo 5 arquivos por vez." for 6 files
-- [ ] Throws 400 "Tipo de arquivo não suportado. Envie PDF, TXT ou MD." for `.docx` and for a `.pdf` without `%PDF-`
-- [ ] Throws 413 "Arquivo maior que 10 MB." for 10 MB + 1 byte; accepts exactly 10 MB
-- [ ] Accepts `.PDF`/`.Md` uppercase extensions
-- [ ] Unit tests pass (≥ 7)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Throws 400 "Envie ao menos um arquivo." for 0 files
+- [x] Throws 400 "Envie no máximo 5 arquivos por vez." for 6 files
+- [x] Throws 400 "Tipo de arquivo não suportado. Envie PDF, TXT ou MD." for `.docx` and for a `.pdf` without `%PDF-`
+- [x] Throws 413 "Arquivo maior que 10 MB." for 10 MB + 1 byte; accepts exactly 10 MB
+- [x] Accepts `.PDF`/`.Md` uppercase extensions
+- [x] Unit tests pass (≥ 7)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
@@ -860,7 +860,7 @@ Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id >
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execution mode - user answered "sim" to "aprova o design e as 29 tarefas, e quer que eu rode os lotes com sub-agentes" (4 batches: P1, P2, P3, P4+P5)
-**Dispatched:** batch-1 (Phase 1, T1-T7) at 3d5c764
+**Dispatched:** batch-1 (Phase 1, T3-T7) at ec9300a
 **Walked:** none
 
 ---
