@@ -694,9 +694,9 @@ T29
 
 **Done when**:
 
-- [ ] Mentions every file this feature created or changed, in request order
-- [ ] Explains extraction, chunking, embeddings, pgvector, queue, job, worker, attempts, backoff, `registerQueue`, `@Processor`/`WorkerHost`, `@InjectQueue`
-- [ ] Check C44 command passes
+- [x] Mentions every file this feature created or changed, in request order
+- [x] Explains extraction, chunking, embeddings, pgvector, queue, job, worker, attempts, backoff, `registerQueue`, `@Processor`/`WorkerHost`, `@InjectQueue`
+- [x] Check C44 command passes
 
 **Tests**: none
 **Gate**: build
