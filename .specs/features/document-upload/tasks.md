@@ -177,13 +177,13 @@ T29
 
 **Done when**:
 
-- [ ] `upload` validates first, saves files, inserts `PENDING` rows, enqueues one job each, returns `DocumentView[]` without `filePath`/`tenantId`
-- [ ] `upload` saves and enqueues nothing when validation fails; removes saved files when the insert fails
-- [ ] `list` filters by tenant, orders `createdAt` desc
-- [ ] `remove` → 404 "Documento não encontrado." when no row; removes the file; still succeeds when the file is missing
-- [ ] `reprocess` → 404 when not found, 409 "Somente documentos com falha podem ser reprocessados." when not `FAILED` (no enqueue), else `PENDING` + `errorMessage` null + enqueue
-- [ ] Unit tests pass (≥ 12)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `upload` validates first, saves files, inserts `PENDING` rows, enqueues one job each, returns `DocumentView[]` without `filePath`/`tenantId`
+- [x] `upload` saves and enqueues nothing when validation fails; removes saved files when the insert fails
+- [x] `list` filters by tenant, orders `createdAt` desc
+- [x] `remove` → 404 "Documento não encontrado." when no row; removes the file; still succeeds when the file is missing
+- [x] `reprocess` → 404 when not found, 409 "Somente documentos com falha podem ser reprocessados." when not `FAILED` (no enqueue), else `PENDING` + `errorMessage` null + enqueue
+- [x] Unit tests pass (≥ 12)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
