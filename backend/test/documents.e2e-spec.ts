@@ -589,6 +589,32 @@ describe('DocumentsController (e2e)', () => {
       await expect(access(savedPath)).rejects.toThrow();
     });
 
+    it('returns 200 and deletes the row even when the file is already missing on disk', async () => {
+      const { tenant, token } = await seedTenant('missing-file@acme.com');
+      const docId = randomUUID();
+      const missingPath = join(tempUploadDir, tenant.id, `${docId}.txt`);
+
+      documentRows.push({
+        id: docId,
+        tenantId: tenant.id,
+        filename: 'ghost.txt',
+        filePath: missingPath,
+        status: 'READY',
+        errorMessage: null,
+        createdAt: new Date(),
+      });
+
+      await expect(access(missingPath)).rejects.toThrow();
+
+      const res = await request(app.getHttpServer())
+        .delete(`/documents/${docId}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(200);
+
+      expect(res.body.success).toBe(true);
+      expect(documentRows).toHaveLength(0);
+    });
+
     it("returns 404 for another tenant's document", async () => {
       const { token: tokenA } = await seedTenant('owner-a@acme.com');
       const { tenant: tenantB } = await seedTenant('owner-b@acme.com');

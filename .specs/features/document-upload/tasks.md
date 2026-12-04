@@ -815,7 +815,7 @@ Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id >
 Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id > returns 404 for another tenant's document
 
 **C37** - Deleting a document whose file is missing still responds `200` (DOC-08, AC 32)
-Proof: run backend-unit | ✓ DocumentsService > deletes the row even when the file is already missing
+Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id > returns 200 and deletes the row even when the file is already missing on disk
 
 **C38** - "Excluir" opens "Excluir documento?" naming the file, with "Cancelar" and "Excluir" (DOC-08, AC 33)
 Proof: run frontend-unit | ✓ DeleteDocumentDialog > opens the confirmation naming the file
@@ -860,7 +860,7 @@ Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id >
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execution mode - user answered "sim" to "aprova o design e as 29 tarefas, e quer que eu rode os lotes com sub-agentes" (4 batches: P1, P2, P3, P4+P5)
-**Dispatched:** batch-4 (Phases 4-5, T22-T29) at d0693c9
+**Dispatched:** verifier at a42ad13 (returned)
 **Walked:** none
 
 ---
