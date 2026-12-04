@@ -673,10 +673,10 @@ T29
 
 **Done when**:
 
-- [ ] Failed `getDocuments` renders the error text instead of the list
-- [ ] Successful `getDocuments` renders the list
-- [ ] Unit tests pass (≥ 2)
-- [ ] Gate passes: frontend build + lint + `npm test`
+- [x] Failed `getDocuments` renders the error text instead of the list
+- [x] Successful `getDocuments` renders the list
+- [x] Unit tests pass (≥ 2)
+- [x] Gate passes: frontend build + lint + `npm test`
 
 **Tests**: unit
 **Gate**: quick

@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, FileText, Loader2, Upload } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -31,7 +31,6 @@ interface FeedbackState {
 }
 
 export function DocumentUploadForm() {
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
 
   const {
@@ -56,7 +55,10 @@ export function DocumentUploadForm() {
     setValue('files', files, { shouldValidate: true, shouldTouch: true });
   };
 
-  const onSubmit = async (values: UploadFormValues) => {
+  const onSubmit = async (
+    values: UploadFormValues,
+    event?: React.BaseSyntheticEvent,
+  ) => {
     setFeedback(null);
     const formData = new FormData();
     for (const file of values.files) {
@@ -75,8 +77,8 @@ export function DocumentUploadForm() {
     }
 
     reset({ files: [] });
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
+    if (event?.target instanceof HTMLFormElement) {
+      event.target.reset();
     }
 
     setFeedback({
@@ -120,7 +122,6 @@ export function DocumentUploadForm() {
           <div className="space-y-2">
             <Label htmlFor="document-files">Arquivos</Label>
             <Input
-              ref={fileInputRef}
               id="document-files"
               type="file"
               multiple
