@@ -247,11 +247,11 @@ T29
 
 **Done when**:
 
-- [ ] Every chunk ≤ 1000 chars; consecutive chunks share 200 chars
-- [ ] Whitespace-only input returns `[]`; empty chunks dropped
-- [ ] `\r\n` normalized
-- [ ] Unit tests pass (≥ 5)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Every chunk ≤ 1000 chars; consecutive chunks share 200 chars
+- [x] Whitespace-only input returns `[]`; empty chunks dropped
+- [x] `\r\n` normalized
+- [x] Unit tests pass (≥ 5)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
@@ -860,7 +860,7 @@ Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id >
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execution mode - user answered "sim" to "aprova o design e as 29 tarefas, e quer que eu rode os lotes com sub-agentes" (4 batches: P1, P2, P3, P4+P5)
-**Dispatched:** batch-1 (Phase 1, T3-T7) at ec9300a
+**Dispatched:** batch-2 (Phase 2, T8-T13) at c29bbac
 **Walked:** none
 
 ---
