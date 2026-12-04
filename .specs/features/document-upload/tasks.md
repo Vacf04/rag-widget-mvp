@@ -439,9 +439,9 @@ T29
 
 **Done when**:
 
-- [ ] Each of the four rules fails with its exact message; valid sets pass
-- [ ] Unit tests pass (≥ 5)
-- [ ] Gate passes: frontend `npm test`
+- [x] Each of the four rules fails with its exact message; valid sets pass
+- [x] Unit tests pass (≥ 5)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
