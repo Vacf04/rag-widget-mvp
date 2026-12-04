@@ -26,6 +26,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: backend/test/auth.e2e-spec.ts / C6 (backend/auth)
 - last seen: 2026-12-02T20:22:44Z
 
+### L-003 - For filesystem edge cases like missing-file deletion, prove HTTP status and ENOENT handling in e2e with the real storage provider rather than mocking storage.remove in a unit test.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `backend/e2e` · harmful: 0
+- features: document-upload
+- evidence: C37 (backend/e2e)
+- last seen: 2026-12-04T21:43:13Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 3,
+  "next_id": 4,
   "lessons": [
     {
       "id": "L-001",
@@ -40,6 +40,24 @@
       ],
       "created": "2026-12-02T20:22:44Z",
       "last_seen": "2026-12-02T20:22:44Z"
+    },
+    {
+      "id": "L-003",
+      "key": "weak_test::for filesystem edge cases like missing file deletion prove http status and enoent handling in e2e with the real storage provider rather than mocking storage remove in a unit test",
+      "text": "For filesystem edge cases like missing-file deletion, prove HTTP status and ENOENT handling in e2e with the real storage provider rather than mocking storage.remove in a unit test.",
+      "signal": "weak_test",
+      "scope": "backend/e2e",
+      "status": "candidate",
+      "features": [
+        "document-upload"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C37 (backend/e2e)"
+      ],
+      "created": "2026-12-04T21:43:13Z",
+      "last_seen": "2026-12-04T21:43:13Z"
     }
   ]
 }
