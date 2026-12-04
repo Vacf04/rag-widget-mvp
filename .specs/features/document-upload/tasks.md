@@ -223,13 +223,13 @@ T29
 
 **Done when**:
 
-- [ ] `POST /documents` 201 with created docs; files on disk; one job per doc
-- [ ] `POST /documents` 400/413 cases from AC 2-5 save nothing; 401 without JWT
-- [ ] A `tenantId` form field is ignored; documents belong to the JWT tenant
-- [ ] `GET /documents` returns only the caller's documents, newest first, without `filePath`/`tenantId`
-- [ ] `DELETE` and `reprocess` cover 200, 404 (other tenant), 409, 400 (non-UUID)
-- [ ] E2E tests pass (≥ 12)
-- [ ] Gate passes: `cd backend && npm test && npm run test:e2e`
+- [x] `POST /documents` 201 with created docs; files on disk; one job per doc
+- [x] `POST /documents` 400/413 cases from AC 2-5 save nothing; 401 without JWT
+- [x] A `tenantId` form field is ignored; documents belong to the JWT tenant
+- [x] `GET /documents` returns only the caller's documents, newest first, without `filePath`/`tenantId`
+- [x] `DELETE` and `reprocess` cover 200, 404 (other tenant), 409, 400 (non-UUID)
+- [x] E2E tests pass (≥ 12)
+- [x] Gate passes: `cd backend && npm test && npm run test:e2e`
 
 **Tests**: e2e
 **Gate**: full
