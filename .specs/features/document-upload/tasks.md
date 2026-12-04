@@ -360,8 +360,8 @@ T29
 
 **Done when**:
 
-- [ ] App builds and boots its module graph (existing e2e suites still pass)
-- [ ] Gate passes: build + lint + unit + e2e
+- [x] App builds and boots its module graph (existing e2e suites still pass)
+- [x] Gate passes: build + lint + unit + e2e
 
 **Tests**: none
 **Gate**: build

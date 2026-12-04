@@ -10,6 +10,7 @@ import { DatabaseModule } from './infra/database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
 import { DocumentsModule } from './modules/documents/documents.module.js';
+import { RagModule } from './modules/rag/rag.module.js';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { DocumentsModule } from './modules/documents/documents.module.js';
     DatabaseModule,
     AuthModule,
     DocumentsModule,
+    RagModule,
   ],
   controllers: [AppController],
   providers: [
