@@ -13,3 +13,4 @@
 ## Handoff
 
 - Completed feature: `auth-flow` (21 tasks T1-T21, 3 verifier findings closed in `cc87f88`).
+- Completed feature: `document-upload` (29 tasks T1-T29, 1 verifier finding closed in `66e7454`).
