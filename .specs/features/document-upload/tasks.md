@@ -629,10 +629,10 @@ T29
 
 **Done when**:
 
-- [ ] Click calls the action with the id
-- [ ] Failure shows the backend message
-- [ ] Unit tests pass (≥ 2)
-- [ ] Gate passes: frontend `npm test`
+- [x] Click calls the action with the id
+- [x] Failure shows the backend message
+- [x] Unit tests pass (≥ 2)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
