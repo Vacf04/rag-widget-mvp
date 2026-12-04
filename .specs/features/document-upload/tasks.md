@@ -502,10 +502,10 @@ T29
 
 **Done when**:
 
-- [ ] Success revalidates `/documents`
-- [ ] Failure returns backend message (e.g. "Documento não encontrado.")
-- [ ] Unit tests pass (≥ 2)
-- [ ] Gate passes: frontend `npm test`
+- [x] Success revalidates `/documents`
+- [x] Failure returns backend message (e.g. "Documento não encontrado.")
+- [x] Unit tests pass (≥ 2)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
