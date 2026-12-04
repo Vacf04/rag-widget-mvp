@@ -606,12 +606,12 @@ T29
 
 **Done when**:
 
-- [ ] Opens with the title and file name
-- [ ] Confirm calls the action with the id and closes on success
-- [ ] Cancel closes without calling the action
-- [ ] Failure keeps the dialog open with the message
-- [ ] Unit tests pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Opens with the title and file name
+- [x] Confirm calls the action with the id and closes on success
+- [x] Cancel closes without calling the action
+- [x] Failure keeps the dialog open with the message
+- [x] Unit tests pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
