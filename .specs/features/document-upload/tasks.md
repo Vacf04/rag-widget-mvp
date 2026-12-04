@@ -563,9 +563,9 @@ T29
 
 **Done when**:
 
-- [ ] Renders the label for each of the four statuses
-- [ ] Unit tests pass (≥ 1)
-- [ ] Gate passes: frontend `npm test`
+- [x] Renders the label for each of the four statuses
+- [x] Unit tests pass (≥ 1)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
