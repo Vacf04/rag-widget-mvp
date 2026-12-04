@@ -312,14 +312,14 @@ T29
 
 **Done when**:
 
-- [ ] Sets `PROCESSING` before extraction
-- [ ] Inside one transaction deletes old chunks, inserts numbered chunks with `tenantId`/`documentId`/384-length embedding, sets `READY` + `errorMessage` null
-- [ ] Second run leaves only the new chunks
-- [ ] No text → throws `UnrecoverableError('Nenhum texto encontrado no arquivo.')` and inserts nothing
-- [ ] Missing document for the tenant → returns without writing
-- [ ] `markFailed` sets `FAILED` + message filtered by id and tenant
-- [ ] Unit tests pass (≥ 8)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Sets `PROCESSING` before extraction
+- [x] Inside one transaction deletes old chunks, inserts numbered chunks with `tenantId`/`documentId`/384-length embedding, sets `READY` + `errorMessage` null
+- [x] Second run leaves only the new chunks
+- [x] No text → throws `UnrecoverableError('Nenhum texto encontrado no arquivo.')` and inserts nothing
+- [x] Missing document for the tenant → returns without writing
+- [x] `markFailed` sets `FAILED` + message filtered by id and tenant
+- [x] Unit tests pass (≥ 8)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
