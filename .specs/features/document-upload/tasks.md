@@ -379,8 +379,8 @@ T29
 
 **Done when**:
 
-- [ ] Types match the backend `DocumentView` (dates as ISO strings)
-- [ ] Gate passes: frontend build + lint
+- [x] Types match the backend `DocumentView` (dates as ISO strings)
+- [x] Gate passes: frontend build + lint
 
 **Tests**: none
 **Gate**: build
@@ -860,7 +860,7 @@ Proof: run backend-e2e | ✓ DocumentsController (e2e) > DELETE /documents/:id >
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** execution mode - user answered "sim" to "aprova o design e as 29 tarefas, e quer que eu rode os lotes com sub-agentes" (4 batches: P1, P2, P3, P4+P5)
-**Dispatched:** batch-2 (Phase 2, T8-T13) at c29bbac
+**Dispatched:** batch-3 (Phase 3, T14-T21) at 0b2c943
 **Walked:** none
 
 ---
