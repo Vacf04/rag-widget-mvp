@@ -337,12 +337,12 @@ T29
 
 **Done when**:
 
-- [ ] Success → no `markFailed`
-- [ ] Error on attempt 1 or 2 of 3 → no `markFailed`, error rethrown
-- [ ] Error on attempt 3 of 3 → `markFailed('Falha ao processar o arquivo.')`, rethrown
-- [ ] `UnrecoverableError` → `markFailed` with its message, rethrown
-- [ ] Unit tests pass (≥ 4)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Success → no `markFailed`
+- [x] Error on attempt 1 or 2 of 3 → no `markFailed`, error rethrown
+- [x] Error on attempt 3 of 3 → `markFailed('Falha ao processar o arquivo.')`, rethrown
+- [x] `UnrecoverableError` → `markFailed` with its message, rethrown
+- [x] Unit tests pass (≥ 4)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
