@@ -60,6 +60,11 @@ describe('normalizeAllowedOrigin', () => {
     expect(normalizeAllowedOrigin('https://example.com/contato')).toBeNull();
     expect(normalizeAllowedOrigin('https://example.com/blog/')).toBeNull();
     expect(normalizeAllowedOrigin('https://example.com//')).toBeNull();
+    expect(normalizeAllowedOrigin('https://example.com/contato/..')).toBeNull();
+    expect(normalizeAllowedOrigin('https://example.com/.')).toBeNull();
+    expect(normalizeAllowedOrigin('https://example.com\\')).toBeNull();
+    expect(normalizeAllowedOrigin('https://ex\nample.com')).toBeNull();
+    expect(normalizeAllowedOrigin('https://ex\tample.com')).toBeNull();
   });
 
   it('returns null for URLs with query strings or fragments', () => {

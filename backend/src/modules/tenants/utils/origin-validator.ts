@@ -3,6 +3,18 @@ export const MAX_ORIGIN_LENGTH = 255;
 export const INVALID_ORIGIN_MESSAGE =
   'Informe uma origem válida (ex: https://seusite.com).';
 
+const ORIGIN_STRUCTURE_REGEX = /^https?:\/\/[^/?#\\]+(\/)?$/i;
+
+function hasControlOrWhitespace(value: string): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code <= 0x20 || code === 0x7f) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function normalizeAllowedOrigin(raw: string): string | null {
   if (typeof raw !== 'string') {
     return null;
@@ -14,9 +26,9 @@ export function normalizeAllowedOrigin(raw: string): string | null {
   }
 
   if (
+    hasControlOrWhitespace(trimmed) ||
+    !ORIGIN_STRUCTURE_REGEX.test(trimmed) ||
     trimmed.includes('*') ||
-    trimmed.includes('?') ||
-    trimmed.includes('#') ||
     trimmed.includes('@')
   ) {
     return null;

@@ -22,17 +22,26 @@ describe('WidgetPreviewCard', () => {
     ).toBeInTheDocument();
 
     const launcher = screen.getByRole('button', { name: 'Ajuda' });
-    fireEvent.click(launcher);
+    expect(launcher).toHaveClass('bg-primary', 'text-primary-foreground');
 
+    fireEvent.click(launcher);
     expect(
       screen.queryByText(/Olá! Como posso ajudar você hoje\?/i),
     ).not.toBeInTheDocument();
 
     fireEvent.click(launcher);
-
     expect(
       screen.getByText(/Olá! Como posso ajudar você hoje\?/i),
     ).toBeInTheDocument();
+
+    const closeButton = screen.getByRole('button', {
+      name: 'Fechar pré-visualização',
+    });
+    fireEvent.click(closeButton);
+    expect(
+      screen.queryByText(/Olá! Como posso ajudar você hoje\?/i),
+    ).not.toBeInTheDocument();
+
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

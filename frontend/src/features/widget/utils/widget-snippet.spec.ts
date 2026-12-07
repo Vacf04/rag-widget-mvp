@@ -54,6 +54,11 @@ describe('normalizeOriginInput', () => {
   it('rejects wildcards, paths, query strings, hashes, and user credentials', () => {
     expect(normalizeOriginInput('https://*.example.com')).toBeNull();
     expect(normalizeOriginInput('https://example.com/contato')).toBeNull();
+    expect(normalizeOriginInput('https://example.com/contato/..')).toBeNull();
+    expect(normalizeOriginInput('https://example.com/.')).toBeNull();
+    expect(normalizeOriginInput('https://example.com\\')).toBeNull();
+    expect(normalizeOriginInput('https://ex\nample.com')).toBeNull();
+    expect(normalizeOriginInput('https://ex\tample.com')).toBeNull();
     expect(normalizeOriginInput('https://example.com/?a=1')).toBeNull();
     expect(normalizeOriginInput('https://example.com/?')).toBeNull();
     expect(normalizeOriginInput('https://example.com/#top')).toBeNull();
