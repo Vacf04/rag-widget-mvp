@@ -245,9 +245,9 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Calls `apiClient` with `/tenants/widget`, `GET`, `cache: 'no-store'` and returns `ApiResponse<WidgetConfig>`
-- [ ] Unit tests in `get-widget-config.spec.ts` pass (≥ 2)
-- [ ] Gate passes: frontend `npm test`
+- [x] Calls `apiClient` with `/tenants/widget`, `GET`, `cache: 'no-store'` and returns `ApiResponse<WidgetConfig>`
+- [x] Unit tests in `get-widget-config.spec.ts` pass (≥ 2)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
