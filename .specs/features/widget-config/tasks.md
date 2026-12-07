@@ -373,11 +373,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Empty list displays `"Nenhum domínio cadastrado. Adicione pelo menos um domínio para liberar o widget no seu site."`
-- [ ] Adding an origin prepends it to the top of the list
-- [ ] Clicking remove opens `DeleteOriginDialog`; confirming removes the row and shows `"Domínio removido com sucesso."`
-- [ ] Unit tests in `allowed-origins-section.spec.tsx` pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Empty list displays `"Nenhum domínio cadastrado. Adicione pelo menos um domínio para liberar o widget no seu site."`
+- [x] Adding an origin prepends it to the top of the list
+- [x] Clicking remove opens `DeleteOriginDialog`; confirming removes the row and shows `"Domínio removido com sucesso."`
+- [x] Unit tests in `allowed-origins-section.spec.tsx` pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
