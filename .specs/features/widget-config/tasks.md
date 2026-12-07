@@ -395,10 +395,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Renders `"Pré-visualização"` badge, `"Ajuda"` button using `bg-primary` / `text-primary-foreground`, and sample messages
-- [ ] Clicking `"Ajuda"` or the close button toggles the mockup chat window open and closed without calling `fetch`
-- [ ] Unit tests in `widget-preview-card.spec.tsx` pass (≥ 3)
-- [ ] Gate passes: frontend `npm test`
+- [x] Renders `"Pré-visualização"` badge, `"Ajuda"` button using `bg-primary` / `text-primary-foreground`, and sample messages
+- [x] Clicking `"Ajuda"` or the close button toggles the mockup chat window open and closed without calling `fetch`
+- [x] Unit tests in `widget-preview-card.spec.tsx` pass (≥ 3)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
