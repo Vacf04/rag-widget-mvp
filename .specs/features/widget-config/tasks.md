@@ -162,11 +162,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `GET /tenants/widget` returns `200` with `publicKey` and tenant-scoped `allowedOrigins` newest first; `401` without JWT
-- [ ] `POST /tenants/allowed-origins` covers `201` normalized origin, `400` invalid formats & >20 limit, `409` same-tenant duplicate, cross-tenant same origin allowed, and `401` without JWT
-- [ ] `DELETE /tenants/allowed-origins/:id` covers `200`, `400` invalid UUID, `404` unknown/foreign tenant ID, and `401` without JWT
-- [ ] E2E tests in `test/tenants.e2e-spec.ts` pass (≥ 12)
-- [ ] Gate passes: `cd backend && npm run build && npm run lint && npm test && npm run test:e2e`
+- [x] `GET /tenants/widget` returns `200` with `publicKey` and tenant-scoped `allowedOrigins` newest first; `401` without JWT
+- [x] `POST /tenants/allowed-origins` covers `201` normalized origin, `400` invalid formats & >20 limit, `409` same-tenant duplicate, cross-tenant same origin allowed, and `401` without JWT
+- [x] `DELETE /tenants/allowed-origins/:id` covers `200`, `400` invalid UUID, `404` unknown/foreign tenant ID, and `401` without JWT
+- [x] E2E tests in `test/tenants.e2e-spec.ts` pass (≥ 12)
+- [x] Gate passes: `cd backend && npm run build && npm run lint && npm test && npm run test:e2e`
 
 **Tests**: e2e
 **Gate**: full

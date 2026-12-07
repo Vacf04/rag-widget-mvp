@@ -11,6 +11,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
 import { DocumentsModule } from './modules/documents/documents.module.js';
 import { RagModule } from './modules/rag/rag.module.js';
+import { TenantsModule } from './modules/tenants/tenants.module.js';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { RagModule } from './modules/rag/rag.module.js';
     AuthModule,
     DocumentsModule,
     RagModule,
+    TenantsModule,
   ],
   controllers: [AppController],
   providers: [
