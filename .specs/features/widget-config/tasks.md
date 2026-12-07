@@ -416,8 +416,8 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Renders a clean Light Mode loading skeleton matching the `/widget` layout
-- [ ] Gate passes: frontend build + lint
+- [x] Renders a clean Light Mode loading skeleton matching the `/widget` layout
+- [x] Gate passes: frontend build + lint
 
 **Tests**: none
 **Gate**: build
