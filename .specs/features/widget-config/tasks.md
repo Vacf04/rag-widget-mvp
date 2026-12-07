@@ -184,8 +184,8 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Types match backend `WidgetConfigView`, `AllowedOriginView`, and `DeleteAllowedOriginResult` (dates as ISO strings)
-- [ ] Gate passes: frontend build + lint
+- [x] Types match backend `WidgetConfigView`, `AllowedOriginView`, and `DeleteAllowedOriginResult` (dates as ISO strings)
+- [x] Gate passes: frontend build + lint
 
 **Tests**: none
 **Gate**: build
@@ -533,7 +533,7 @@ Proof: run backend-unit | ✓ TenantsService > maps PostgreSQL unique violation 
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab
+**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4
 **Walked:** pending
 
 ---
