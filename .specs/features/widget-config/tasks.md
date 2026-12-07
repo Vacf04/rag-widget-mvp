@@ -140,11 +140,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `getWidgetConfig` returns `{ publicKey, allowedOrigins }` ordered by `createdAt DESC` without `tenantId`
-- [ ] `addAllowedOrigin` validates/normalizes (`400`), checks 20-item cap (`400` "Limite máximo de 20 domínios atingido."), handles duplicate & PG `23505` (`409` "Este domínio já está cadastrado."), and inserts for `tenantId`
-- [ ] `removeAllowedOrigin` deletes matching `(id, tenantId)` returning `{ deleted: true }` or throws `404` ("Origem não encontrada.")
-- [ ] Unit tests in `tenants.service.spec.ts` pass (≥ 10)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `getWidgetConfig` returns `{ publicKey, allowedOrigins }` ordered by `createdAt DESC` without `tenantId`
+- [x] `addAllowedOrigin` validates/normalizes (`400`), checks 20-item cap (`400` "Limite máximo de 20 domínios atingido."), handles duplicate & PG `23505` (`409` "Este domínio já está cadastrado."), and inserts for `tenantId`
+- [x] `removeAllowedOrigin` deletes matching `(id, tenantId)` returning `{ deleted: true }` or throws `404` ("Origem não encontrada.")
+- [x] Unit tests in `tenants.service.spec.ts` pass (≥ 10)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
