@@ -328,12 +328,12 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Invalid input shows `"Informe uma origem válida (ex: https://seusite.com)."` under input without calling action
-- [ ] Pending state disables submit button and shows `"Adicionando..."`
-- [ ] Success clears input, calls `onAdded(origin)`, and shows `"Domínio adicionado com sucesso."`
-- [ ] Failure keeps typed value and displays backend error message
-- [ ] Unit tests in `add-origin-form.spec.tsx` pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Invalid input shows `"Informe uma origem válida (ex: https://seusite.com)."` under input without calling action
+- [x] Pending state disables submit button and shows `"Adicionando..."`
+- [x] Success clears input, calls `onAdded(origin)`, and shows `"Domínio adicionado com sucesso."`
+- [x] Failure keeps typed value and displays backend error message
+- [x] Unit tests in `add-origin-form.spec.tsx` pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
