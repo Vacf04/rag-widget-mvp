@@ -121,8 +121,8 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `CreateAllowedOriginDto` enforces string, non-empty, and `@MaxLength(255)`
-- [ ] Gate passes: `cd backend && npm run build && npm run lint`
+- [x] `CreateAllowedOriginDto` enforces string, non-empty, and `@MaxLength(255)`
+- [x] Gate passes: `cd backend && npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
