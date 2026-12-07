@@ -435,10 +435,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Renders error message instead of empty snippet when `getWidgetConfig()` fails
-- [ ] Renders snippet card, allowed origins section, and static preview card on success
-- [ ] Unit tests in `page.spec.tsx` pass (≥ 2)
-- [ ] Gate passes: full Build gate (backend + frontend build, lint, unit, e2e)
+- [x] Renders error message instead of empty snippet when `getWidgetConfig()` fails
+- [x] Renders snippet card, allowed origins section, and static preview card on success
+- [x] Unit tests in `page.spec.tsx` pass (≥ 2)
+- [x] Gate passes: full Build gate (backend + frontend build, lint, unit, e2e)
 
 **Tests**: unit
 **Gate**: build
