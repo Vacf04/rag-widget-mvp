@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 4,
+  "next_id": 6,
   "lessons": [
     {
       "id": "L-001",
@@ -58,6 +58,42 @@
       ],
       "created": "2026-12-04T21:43:13Z",
       "last_seen": "2026-12-04T21:43:13Z"
+    },
+    {
+      "id": "L-004",
+      "key": "weak_test::when a check bundles multiple acs into one named proof test assert every bundled requirement inside that exact test rather than splitting assertions across sibling tests",
+      "text": "When a check bundles multiple ACs into one named proof test, assert every bundled requirement inside that exact test rather than splitting assertions across sibling tests.",
+      "signal": "weak_test",
+      "scope": "frontend/tests",
+      "status": "candidate",
+      "features": [
+        "widget-config"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C25 (frontend/tests)"
+      ],
+      "created": "2026-12-07T22:08:27Z",
+      "last_seen": "2026-12-07T22:08:27Z"
+    },
+    {
+      "id": "L-005",
+      "key": "ac_gap::validate raw url strings for control characters backslashes and non root path segments before calling new url because whatwg url silently collapses dot segments and strips tabs newlines",
+      "text": "Validate raw URL strings for control characters, backslashes, and non-root path segments before calling new URL(), because WHATWG URL silently collapses dot-segments and strips tabs/newlines.",
+      "signal": "ac_gap",
+      "scope": "validation/url",
+      "status": "candidate",
+      "features": [
+        "widget-config"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "WIDGET-02 AC 2 (validation/url)"
+      ],
+      "created": "2026-12-07T22:08:27Z",
+      "last_seen": "2026-12-07T22:08:27Z"
     }
   ]
 }

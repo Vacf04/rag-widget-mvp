@@ -32,6 +32,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C37 (backend/e2e)
 - last seen: 2026-12-04T21:43:13Z
 
+### L-004 - When a check bundles multiple ACs into one named proof test, assert every bundled requirement inside that exact test rather than splitting assertions across sibling tests.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `frontend/tests` · harmful: 0
+- features: widget-config
+- evidence: C25 (frontend/tests)
+- last seen: 2026-12-07T22:08:27Z
+
+### L-005 - Validate raw URL strings for control characters, backslashes, and non-root path segments before calling new URL(), because WHATWG URL silently collapses dot-segments and strips tabs/newlines.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `validation/url` · harmful: 0
+- features: widget-config
+- evidence: WIDGET-02 AC 2 (validation/url)
+- last seen: 2026-12-07T22:08:27Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
