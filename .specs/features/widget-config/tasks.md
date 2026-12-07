@@ -265,10 +265,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Rejects invalid origin locally without calling `apiClient`
-- [ ] Calls `POST /tenants/allowed-origins`, calls `revalidatePath('/widget')` on success, and propagates backend error message on failure
-- [ ] Unit tests in `add-allowed-origin-action.spec.ts` pass (≥ 3)
-- [ ] Gate passes: frontend `npm test`
+- [x] Rejects invalid origin locally without calling `apiClient`
+- [x] Calls `POST /tenants/allowed-origins`, calls `revalidatePath('/widget')` on success, and propagates backend error message on failure
+- [x] Unit tests in `add-allowed-origin-action.spec.ts` pass (≥ 3)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
