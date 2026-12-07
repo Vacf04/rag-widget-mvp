@@ -100,10 +100,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Trims and normalizes valid `http://` and `https://` origins (`HTTPS://App.Example.COM:443/` → `https://app.example.com`, `http://localhost:3000/` → `http://localhost:3000`)
-- [ ] Returns `null` for empty, `> 255` chars, `ftp://`/`javascript:`, wildcards `*`, paths (`/blog`), query (`?a=1`), hash (`#top`), and credentials (`user:pass@`)
-- [ ] Unit tests in `origin-validator.spec.ts` pass (≥ 8)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Trims and normalizes valid `http://` and `https://` origins (`HTTPS://App.Example.COM:443/` → `https://app.example.com`, `http://localhost:3000/` → `http://localhost:3000`)
+- [x] Returns `null` for empty, `> 255` chars, `ftp://`/`javascript:`, wildcards `*`, paths (`/blog`), query (`?a=1`), hash (`#top`), and credentials (`user:pass@`)
+- [x] Unit tests in `origin-validator.spec.ts` pass (≥ 8)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
