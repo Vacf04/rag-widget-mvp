@@ -96,7 +96,7 @@ export function WidgetSnippetCard({
             <Label htmlFor="widget-embed-snippet">Snippet HTML</Label>
             <Button
               type="button"
-              variant={copied ? 'secondary' : 'default'}
+              variant={copied ? 'outline' : 'default'}
               size="sm"
               onClick={handleCopy}
             >
