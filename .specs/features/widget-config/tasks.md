@@ -224,10 +224,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Accepts valid `http://` and `https://` origins (with optional trailing slash/uppercase/spaces)
-- [ ] Rejects invalid origins (empty, path, wildcard, non-http(s), >255) with `"Informe uma origem válida (ex: https://seusite.com)."`
-- [ ] Unit tests in `allowed-origin-schema.spec.ts` pass (≥ 5)
-- [ ] Gate passes: frontend `npm test`
+- [x] Accepts valid `http://` and `https://` origins (with optional trailing slash/uppercase/spaces)
+- [x] Rejects invalid origins (empty, path, wildcard, non-http(s), >255) with `"Informe uma origem válida (ex: https://seusite.com)."`
+- [x] Unit tests in `allowed-origin-schema.spec.ts` pass (≥ 5)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
