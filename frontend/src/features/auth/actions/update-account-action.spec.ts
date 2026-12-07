@@ -1,15 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mockCookieStore = {
-  set: vi.fn(),
-  delete: vi.fn(),
-  get: vi.fn(),
-};
-
-vi.mock('next/headers', () => ({
-  cookies: vi.fn(async () => mockCookieStore),
-}));
-
 const mockRevalidatePath = vi.fn();
 
 vi.mock('next/cache', () => ({
@@ -38,7 +28,6 @@ describe('updateAccountAction', () => {
   });
 
   it('updates name and email without password fields and revalidates layout', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: true,
       status: 200,
@@ -55,7 +44,6 @@ describe('updateAccountAction', () => {
 
     expect(mockApiClient).toHaveBeenCalledWith('/auth/me', {
       method: 'PUT',
-      token: 'valid-jwt',
       body: {
         name: 'Acme Updated',
         email: 'updated@example.com',
@@ -71,7 +59,6 @@ describe('updateAccountAction', () => {
   });
 
   it('sends currentPassword and newPassword when password change is provided', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: true,
       status: 200,
@@ -91,7 +78,6 @@ describe('updateAccountAction', () => {
 
     expect(mockApiClient).toHaveBeenCalledWith('/auth/me', {
       method: 'PUT',
-      token: 'valid-jwt',
       body: {
         name: 'Acme Updated',
         email: 'updated@example.com',
@@ -102,26 +88,7 @@ describe('updateAccountAction', () => {
     expect(result.success).toBe(true);
   });
 
-  it('returns error without calling API when auth token is missing', async () => {
-    mockCookieStore.get.mockReturnValueOnce(undefined);
-
-    const result = await updateAccountAction({
-      name: 'Acme Updated',
-      email: 'updated@example.com',
-    });
-
-    expect(result).toEqual({
-      success: false,
-      message: 'Sessão expirada. Faça login novamente.',
-      error: 'Sessão expirada. Faça login novamente.',
-      data: null,
-    });
-    expect(mockApiClient).not.toHaveBeenCalled();
-    expect(mockRevalidatePath).not.toHaveBeenCalled();
-  });
-
   it('returns API error message without revalidating on 409 or 401', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: false,
       status: 409,
@@ -146,7 +113,6 @@ describe('updateAccountAction', () => {
   });
 
   it('returns network error message when apiClient returns 503', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: false,
       status: 503,

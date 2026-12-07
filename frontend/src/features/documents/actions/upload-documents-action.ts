@@ -3,7 +3,6 @@
 import { revalidatePath } from 'next/cache';
 import { apiClient } from '@/lib/api-client';
 import type { ActionResponse } from '@/types/api';
-import { getAuthToken } from '@/features/auth/utils/auth-cookies';
 import { documentFilesSchema } from '@/features/documents/schemas/document-files-schema';
 import type { KnowledgeDocument } from '@/features/documents/types';
 
@@ -26,18 +25,6 @@ export async function uploadDocumentsAction(
     };
   }
 
-  const token = await getAuthToken();
-
-  if (!token) {
-    const message = 'Sessão expirada. Faça login novamente.';
-    return {
-      success: false,
-      message,
-      error: message,
-      data: null,
-    };
-  }
-
   const outgoingFormData = new FormData();
   for (const file of parsed.data) {
     outgoingFormData.append('files', file);
@@ -45,7 +32,6 @@ export async function uploadDocumentsAction(
 
   const response = await apiClient<KnowledgeDocument[]>('/documents', {
     method: 'POST',
-    token,
     body: outgoingFormData,
   });
 

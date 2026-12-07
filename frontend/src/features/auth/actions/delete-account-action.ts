@@ -4,27 +4,11 @@ import { redirect } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
 import type { ActionResponse } from '@/types/api';
 import type { DeleteAccountResult } from '@/features/auth/types';
-import {
-  clearAuthCookie,
-  getAuthToken,
-} from '@/features/auth/utils/auth-cookies';
+import { clearAuthCookie } from '@/features/auth/utils/auth-cookies';
 
 export async function deleteAccountAction(): Promise<ActionResponse> {
-  const token = await getAuthToken();
-
-  if (!token) {
-    const message = 'Sessão expirada. Faça login novamente.';
-    return {
-      success: false,
-      message,
-      error: message,
-      data: null,
-    };
-  }
-
   const response = await apiClient<DeleteAccountResult>('/auth/me', {
     method: 'DELETE',
-    token,
   });
 
   if (!response.success) {

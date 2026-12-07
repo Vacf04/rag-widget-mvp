@@ -1,11 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mockGetAuthToken = vi.fn();
-
-vi.mock('@/features/auth/utils/auth-cookies', () => ({
-  getAuthToken: () => mockGetAuthToken(),
-}));
-
 const mockRevalidatePath = vi.fn();
 
 vi.mock('next/cache', () => ({
@@ -26,7 +20,6 @@ describe('deleteDocumentAction', () => {
   });
 
   it('calls DELETE /documents/:id and revalidates /documents on success', async () => {
-    mockGetAuthToken.mockResolvedValueOnce('valid-jwt');
     mockApiClient.mockResolvedValueOnce({
       success: true,
       status: 200,
@@ -40,7 +33,6 @@ describe('deleteDocumentAction', () => {
 
     expect(mockApiClient).toHaveBeenCalledWith('/documents/doc-123', {
       method: 'DELETE',
-      token: 'valid-jwt',
     });
     expect(mockRevalidatePath).toHaveBeenCalledWith('/documents');
     expect(result).toEqual({
@@ -52,7 +44,6 @@ describe('deleteDocumentAction', () => {
   });
 
   it('returns the backend error message without revalidating on failure', async () => {
-    mockGetAuthToken.mockResolvedValueOnce('valid-jwt');
     mockApiClient.mockResolvedValueOnce({
       success: false,
       status: 404,
@@ -70,21 +61,6 @@ describe('deleteDocumentAction', () => {
       error: 'Not Found',
       data: null,
     });
-    expect(mockRevalidatePath).not.toHaveBeenCalled();
-  });
-
-  it('returns session expired error without calling API when token is missing', async () => {
-    mockGetAuthToken.mockResolvedValueOnce(null);
-
-    const result = await deleteDocumentAction('doc-123');
-
-    expect(result).toEqual({
-      success: false,
-      message: 'Sessão expirada. Faça login novamente.',
-      error: 'Sessão expirada. Faça login novamente.',
-      data: null,
-    });
-    expect(mockApiClient).not.toHaveBeenCalled();
     expect(mockRevalidatePath).not.toHaveBeenCalled();
   });
 });

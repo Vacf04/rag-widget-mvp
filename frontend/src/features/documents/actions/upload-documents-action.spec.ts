@@ -1,11 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mockGetAuthToken = vi.fn();
-
-vi.mock('@/features/auth/utils/auth-cookies', () => ({
-  getAuthToken: () => mockGetAuthToken(),
-}));
-
 const mockRevalidatePath = vi.fn();
 
 vi.mock('next/cache', () => ({
@@ -35,7 +29,6 @@ describe('uploadDocumentsAction', () => {
         createdAt: '2026-12-04T12:00:00.000Z',
       },
     ];
-    mockGetAuthToken.mockResolvedValueOnce('valid-jwt');
     mockApiClient.mockResolvedValueOnce({
       success: true,
       status: 201,
@@ -53,11 +46,10 @@ describe('uploadDocumentsAction', () => {
     expect(mockApiClient).toHaveBeenCalledTimes(1);
     const [endpoint, options] = mockApiClient.mock.calls[0] as [
       string,
-      { method: string; token: string; body: FormData },
+      { method: string; body: FormData },
     ];
     expect(endpoint).toBe('/documents');
     expect(options.method).toBe('POST');
-    expect(options.token).toBe('valid-jwt');
     expect(options.body).toBeInstanceOf(FormData);
     const forwardedFiles = options.body.getAll('files');
     expect(forwardedFiles).toHaveLength(1);
@@ -91,26 +83,7 @@ describe('uploadDocumentsAction', () => {
     expect(mockRevalidatePath).not.toHaveBeenCalled();
   });
 
-  it('returns session expired error without calling the API when token is missing', async () => {
-    mockGetAuthToken.mockResolvedValueOnce(null);
-
-    const formData = new FormData();
-    formData.append('files', new File(['hello'], 'faq.txt', { type: 'text/plain' }));
-
-    const result = await uploadDocumentsAction(formData);
-
-    expect(result).toEqual({
-      success: false,
-      message: 'Sessão expirada. Faça login novamente.',
-      error: 'Sessão expirada. Faça login novamente.',
-      data: null,
-    });
-    expect(mockApiClient).not.toHaveBeenCalled();
-    expect(mockRevalidatePath).not.toHaveBeenCalled();
-  });
-
   it('returns the backend error message without revalidating when upload fails', async () => {
-    mockGetAuthToken.mockResolvedValueOnce('valid-jwt');
     mockApiClient.mockResolvedValueOnce({
       success: false,
       status: 400,

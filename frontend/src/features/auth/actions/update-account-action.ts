@@ -8,7 +8,6 @@ import {
   type UpdateAccountFormValues,
 } from '@/features/auth/schemas/auth-schemas';
 import type { TenantProfile } from '@/features/auth/types';
-import { getAuthToken } from '@/features/auth/utils/auth-cookies';
 
 export async function updateAccountAction(
   values: UpdateAccountFormValues,
@@ -17,18 +16,6 @@ export async function updateAccountAction(
 
   if (!parsed.success) {
     const message = parsed.error.issues[0]?.message ?? 'Dados inválidos.';
-    return {
-      success: false,
-      message,
-      error: message,
-      data: null,
-    };
-  }
-
-  const token = await getAuthToken();
-
-  if (!token) {
-    const message = 'Sessão expirada. Faça login novamente.';
     return {
       success: false,
       message,
@@ -54,7 +41,6 @@ export async function updateAccountAction(
 
   const response = await apiClient<TenantProfile>('/auth/me', {
     method: 'PUT',
-    token,
     body: payload,
   });
 

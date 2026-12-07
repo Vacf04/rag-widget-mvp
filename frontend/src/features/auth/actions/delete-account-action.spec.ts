@@ -32,7 +32,6 @@ describe('deleteAccountAction', () => {
   });
 
   it('calls DELETE /auth/me, clears access_token cookie, and redirects to /login on success', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: true,
       status: 200,
@@ -48,14 +47,12 @@ describe('deleteAccountAction', () => {
 
     expect(mockApiClient).toHaveBeenCalledWith('/auth/me', {
       method: 'DELETE',
-      token: 'valid-jwt',
     });
     expect(mockCookieStore.delete).toHaveBeenCalledWith('access_token');
     expect(mockRedirect).toHaveBeenCalledWith('/login');
   });
 
   it('returns error without clearing cookie when API returns an error', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: false,
       status: 500,
@@ -78,7 +75,6 @@ describe('deleteAccountAction', () => {
   });
 
   it('returns network error without clearing cookie when apiClient returns 503', async () => {
-    mockCookieStore.get.mockReturnValueOnce({ value: 'valid-jwt' });
     mockApiClient.mockResolvedValueOnce({
       success: false,
       status: 503,
@@ -98,20 +94,5 @@ describe('deleteAccountAction', () => {
     });
     expect(mockCookieStore.delete).not.toHaveBeenCalled();
     expect(mockRedirect).not.toHaveBeenCalled();
-  });
-
-  it('returns session expired error without calling API when token is missing', async () => {
-    mockCookieStore.get.mockReturnValueOnce(undefined);
-
-    const result = await deleteAccountAction();
-
-    expect(result).toEqual({
-      success: false,
-      message: 'Sessão expirada. Faça login novamente.',
-      error: 'Sessão expirada. Faça login novamente.',
-      data: null,
-    });
-    expect(mockApiClient).not.toHaveBeenCalled();
-    expect(mockCookieStore.delete).not.toHaveBeenCalled();
   });
 });
