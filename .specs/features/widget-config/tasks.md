@@ -351,11 +351,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Dialog displays target origin and blocking warning
-- [ ] Cancel closes dialog without calling `deleteAllowedOriginAction`
-- [ ] Confirm calls `deleteAllowedOriginAction(origin.id)`, invokes `onDeleted(origin.id)` and closes on success, or shows error on failure
-- [ ] Unit tests in `delete-origin-dialog.spec.tsx` pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Dialog displays target origin and blocking warning
+- [x] Cancel closes dialog without calling `deleteAllowedOriginAction`
+- [x] Confirm calls `deleteAllowedOriginAction(origin.id)`, invokes `onDeleted(origin.id)` and closes on success, or shows error on failure
+- [x] Unit tests in `delete-origin-dialog.spec.tsx` pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
