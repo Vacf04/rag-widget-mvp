@@ -11,7 +11,7 @@ import type { Observable } from 'rxjs';
 import {
   MAX_FILE_SIZE,
   MAX_FILES,
-} from '../providers/document-file.validator.js';
+} from '../utils/document-file.validator.js';
 
 const BaseFilesInterceptor = FilesInterceptor('files', MAX_FILES, {
   limits: { fileSize: MAX_FILE_SIZE },

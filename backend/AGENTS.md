@@ -36,7 +36,8 @@ Cada módulo em `src/modules/<modulo>/` segue a estrutura interna:
 - `<modulo>.module.ts`, `<modulo>.controller.ts`, `<modulo>.service.ts` (e `*.processor.ts` quando houver worker BullMQ)
 - `dto/`: contratos de entrada validados com `class-validator`
 - `interfaces/`: contratos de saída, payloads e tipos de domínio do módulo
-- `providers/`: services/helpers internos do módulo
+- `providers/`: classes `@Injectable()` internas do módulo (DI, estado ou I/O)
+- `utils/`: funções puras e validadores/helpers sem DI internos do módulo
 
 ## Modelo de Dados (Entidades Core)
 

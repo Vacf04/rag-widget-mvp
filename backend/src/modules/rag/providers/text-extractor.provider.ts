@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { extractText } from 'unpdf';
-import { getDocumentExtension } from '../../documents/providers/document-file.validator.js';
+import { getDocumentExtension } from '../../documents/utils/document-file.validator.js';
 
 @Injectable()
 export class TextExtractorProvider {

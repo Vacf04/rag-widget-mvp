@@ -26,7 +26,7 @@ import type {
 import {
   getDocumentExtension,
   validateDocumentFiles,
-} from './providers/document-file.validator.js';
+} from './utils/document-file.validator.js';
 import { DocumentStorageProvider } from './providers/document-storage.provider.js';
 
 const DOCUMENT_VIEW_SELECTION = {

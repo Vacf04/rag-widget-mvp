@@ -9,7 +9,7 @@ import { documentChunks, documents } from '../../infra/database/schema.js';
 import { DocumentStorageProvider } from '../documents/providers/document-storage.provider.js';
 import type { IngestionJobData } from './interfaces/ingestion-job.interface.js';
 import { EmbeddingProvider } from './providers/embedding.provider.js';
-import { chunkText } from './providers/text-chunker.js';
+import { chunkText } from './utils/text-chunker.js';
 import { TextExtractorProvider } from './providers/text-extractor.provider.js';
 
 @Injectable()

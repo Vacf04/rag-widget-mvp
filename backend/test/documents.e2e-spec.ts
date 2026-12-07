@@ -25,7 +25,7 @@ import { AuthModule } from '../src/modules/auth/auth.module.js';
 import { JwtAuthGuard } from '../src/modules/auth/guards/jwt-auth.guard.js';
 import { DocumentsModule } from '../src/modules/documents/documents.module.js';
 import type { DocumentStatus } from '../src/modules/documents/interfaces/document.interface.js';
-import { MAX_FILE_SIZE } from '../src/modules/documents/providers/document-file.validator.js';
+import { MAX_FILE_SIZE } from '../src/modules/documents/utils/document-file.validator.js';
 
 interface TenantRow {
   id: string;
