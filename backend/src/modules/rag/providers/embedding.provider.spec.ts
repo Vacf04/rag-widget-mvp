@@ -1,15 +1,18 @@
 import type { FeatureExtractionPipeline } from '@huggingface/transformers';
 
-const { pipelineMock } = vi.hoisted(() => ({
+const { pipelineMock, envMock } = vi.hoisted(() => ({
   pipelineMock: vi.fn(),
+  envMock: { cacheDir: '' },
 }));
 
 vi.mock('@huggingface/transformers', () => ({
   pipeline: pipelineMock,
+  env: envMock,
 }));
 
 import {
   EMBEDDING_BATCH_SIZE,
+  EMBEDDING_CACHE_DIR,
   EMBEDDING_MODEL,
   EmbeddingProvider,
 } from './embedding.provider.js';
@@ -40,10 +43,12 @@ describe('EmbeddingProvider', () => {
       provider.embed(['chunk 5']),
     ]);
 
+    expect(envMock.cacheDir).toBe(EMBEDDING_CACHE_DIR);
     expect(pipelineMock).toHaveBeenCalledTimes(1);
     expect(pipelineMock).toHaveBeenCalledWith(
       'feature-extraction',
       EMBEDDING_MODEL,
+      { dtype: 'q8' },
     );
     expect(first).toHaveLength(1);
     expect(second).toHaveLength(2);

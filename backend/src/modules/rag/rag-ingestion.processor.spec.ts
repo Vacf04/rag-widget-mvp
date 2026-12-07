@@ -94,4 +94,25 @@ describe('RagIngestionProcessor', () => {
       'Nenhum texto encontrado no arquivo.',
     );
   });
+
+  it('marks FAILED on worker failed event when BullMQ fails a stalled job', async () => {
+    const ingestionService = {
+      ingest: vi.fn(),
+      markFailed: vi.fn().mockResolvedValue(undefined),
+    } as unknown as IngestionService;
+
+    const processor = new RagIngestionProcessor(ingestionService);
+    const job = makeJob({ attemptsMade: 1, attempts: 3 });
+
+    await processor.onFailed(
+      job,
+      new UnrecoverableError('job stalled more than allowable limit'),
+    );
+
+    expect(ingestionService.markFailed).toHaveBeenCalledTimes(1);
+    expect(ingestionService.markFailed).toHaveBeenCalledWith(
+      job.data,
+      'Falha ao processar o arquivo.',
+    );
+  });
 });
