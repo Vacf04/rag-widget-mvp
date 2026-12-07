@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/widget-config/design.md`
-**Status**: Approved
+**Status**: In Progress
 **Approved**: 2026-12-07 - user: "sim"
 **Build**: `cd backend && npm run build && npm run lint; cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
 **Run backend-unit**: `cd backend && npx vitest run src/modules/tenants --reporter=verbose`
@@ -79,10 +79,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `AllowedOriginView` has only `id`, `origin`, `createdAt` (no `tenantId`)
-- [ ] `WidgetConfigView` has `publicKey` and `allowedOrigins: AllowedOriginView[]`
-- [ ] `DeleteAllowedOriginResult` has `{ deleted: true }`
-- [ ] Gate passes: `cd backend && npm run build && npm run lint`
+- [x] `AllowedOriginView` has only `id`, `origin`, `createdAt` (no `tenantId`)
+- [x] `WidgetConfigView` has `publicKey` and `allowedOrigins: AllowedOriginView[]`
+- [x] `DeleteAllowedOriginResult` has `{ deleted: true }`
+- [x] Gate passes: `cd backend && npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
@@ -533,7 +533,7 @@ Proof: run backend-unit | ✓ TenantsService > maps PostgreSQL unique violation 
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab
 **Walked:** pending
 
 ---
