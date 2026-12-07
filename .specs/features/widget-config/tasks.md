@@ -306,11 +306,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Displays `publicKey` (read-only) and exact `<script>` snippet inside an `overflow-x-auto` code block
-- [ ] Clicking "Copiar código" copies snippet and displays `"Copiado!"` for at least 2 seconds
-- [ ] Rejected clipboard copy shows `"Não foi possível copiar o código."` and never `"Copiado!"`
-- [ ] Unit tests in `widget-snippet-card.spec.tsx` pass (≥ 4)
-- [ ] Gate passes: frontend `npm test`
+- [x] Displays `publicKey` (read-only) and exact `<script>` snippet inside an `overflow-x-auto` code block
+- [x] Clicking "Copiar código" copies snippet and displays `"Copiado!"` for at least 2 seconds
+- [x] Rejected clipboard copy shows `"Não foi possível copiar o código."` and never `"Copiado!"`
+- [x] Unit tests in `widget-snippet-card.spec.tsx` pass (≥ 4)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
@@ -533,7 +533,7 @@ Proof: run backend-unit | ✓ TenantsService > maps PostgreSQL unique violation 
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4
+**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4 (returned); Batch 3 (Phase 3: T12-T18) at 88e4ae5
 **Walked:** pending
 
 ---
