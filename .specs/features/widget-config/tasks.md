@@ -203,10 +203,10 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `buildWidgetSnippet` outputs `<script src="<appUrl>/widget.js" data-tenant-key="<publicKey>" async></script>` without double slashes
-- [ ] `normalizeOriginInput` matches backend rules (accepts valid `http(s)` origins, rejects wildcards/paths/queries/hashes/credentials/non-http(s)/>255)
-- [ ] Unit tests in `widget-snippet.spec.ts` pass (≥ 7)
-- [ ] Gate passes: frontend `npm test`
+- [x] `buildWidgetSnippet` outputs `<script src="<appUrl>/widget.js" data-tenant-key="<publicKey>" async></script>` without double slashes
+- [x] `normalizeOriginInput` matches backend rules (accepts valid `http(s)` origins, rejects wildcards/paths/queries/hashes/credentials/non-http(s)/>255)
+- [x] Unit tests in `widget-snippet.spec.ts` pass (≥ 7)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
