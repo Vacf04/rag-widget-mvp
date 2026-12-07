@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/widget-config/design.md`
-**Status**: In Progress
+**Status**: Done
 **Approved**: 2026-12-07 - user: "sim"
 **Build**: `cd backend && npm run build && npm run lint; cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
 **Run backend-unit**: `cd backend && npx vitest run src/modules/tenants --reporter=verbose`
@@ -533,7 +533,7 @@ Proof: run backend-unit | ✓ TenantsService > maps PostgreSQL unique violation 
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4 (returned); Batch 3 (Phase 3: T12-T18) at 88e4ae5 (returned)
+**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4 (returned); Batch 3 (Phase 3: T12-T18) at 88e4ae5 (returned); Verifier at 686f557 (returned)
 **Walked:** manual handoff (no browser tool available in CLI) — user to sign in at `/login`, open `/widget`, copy snippet ("Copiar código" -> "Copiado!"), add `https://meusite.com/` (normalized to `https://meusite.com`), retry duplicate (409), remove via confirmation dialog (returns to empty state), and toggle static preview launcher ("Ajuda") with zero network calls.
 
 ---

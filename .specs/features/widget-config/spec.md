@@ -126,9 +126,9 @@ A signed-in tenant currently has no way to obtain the embeddable `<script>` tag 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| WIDGET-01 | P1: View and copy widget embed snippet | Execute | Implementing |
-| WIDGET-02 | P1: Manage `allowed_origins` (add, list, remove) | Execute | Implementing |
-| WIDGET-03 | P2: Static visual widget preview on `/widget` | Execute | Implementing |
+| WIDGET-01 | P1: View and copy widget embed snippet | Verified | Verified |
+| WIDGET-02 | P1: Manage `allowed_origins` (add, list, remove) | Verified | Verified |
+| WIDGET-03 | P2: Static visual widget preview on `/widget` | Verified | Verified |
 
 **Coverage:** 3 total, 3 mapped to tasks, 0 unmapped
 
