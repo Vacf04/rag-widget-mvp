@@ -533,8 +533,8 @@ Proof: run backend-unit | ✓ TenantsService > maps PostgreSQL unique violation 
 The feature's live state, written as it happens - a compaction gives no warning.
 
 **Settled mid-build:** none
-**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4 (returned); Batch 3 (Phase 3: T12-T18) at 88e4ae5
-**Walked:** pending
+**Dispatched:** Batch 1 (Phase 1: T1-T5) at fce2eab (returned); Batch 2 (Phase 2: T6-T11) at cc51ee4 (returned); Batch 3 (Phase 3: T12-T18) at 88e4ae5 (returned)
+**Walked:** manual handoff (no browser tool available in CLI) — user to sign in at `/login`, open `/widget`, copy snippet ("Copiar código" -> "Copiado!"), add `https://meusite.com/` (normalized to `https://meusite.com`), retry duplicate (409), remove via confirmation dialog (returns to empty state), and toggle static preview launcher ("Ajuda") with zero network calls.
 
 ---
 
