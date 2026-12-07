@@ -286,9 +286,9 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Calls `DELETE /tenants/allowed-origins/<id>`, calls `revalidatePath('/widget')` on success, and returns backend error on failure
-- [ ] Unit tests in `delete-allowed-origin-action.spec.ts` pass (≥ 2)
-- [ ] Gate passes: frontend `npm test`
+- [x] Calls `DELETE /tenants/allowed-origins/<id>`, calls `revalidatePath('/widget')` on success, and returns backend error on failure
+- [x] Unit tests in `delete-allowed-origin-action.spec.ts` pass (≥ 2)
+- [x] Gate passes: frontend `npm test`
 
 **Tests**: unit
 **Gate**: quick
