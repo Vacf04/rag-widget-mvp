@@ -5,6 +5,8 @@ import { streamText } from 'ai';
 import type { EnvConfig } from '../../common/config/env.config.js';
 import type { StreamChatInput } from './interfaces/llm.interface.js';
 
+export const DEFAULT_MAX_OUTPUT_TOKENS = 400;
+
 @Injectable()
 export class LlmProvider {
   private readonly groq: GroqProvider;
@@ -25,6 +27,7 @@ export class LlmProvider {
         ...input.history,
         { role: 'user', content: input.userMessage },
       ],
+      maxOutputTokens: DEFAULT_MAX_OUTPUT_TOKENS,
       abortSignal: input.abortSignal,
     });
 

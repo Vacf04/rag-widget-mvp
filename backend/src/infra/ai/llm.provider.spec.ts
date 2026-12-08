@@ -92,6 +92,7 @@ describe('LlmProvider', () => {
         { role: 'assistant', content: 'Olá! Como posso ajudar?' },
         { role: 'user', content: 'Qual o horário?' },
       ],
+      maxOutputTokens: 400,
       abortSignal: undefined,
     });
   });
