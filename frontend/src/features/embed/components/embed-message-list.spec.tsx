@@ -118,8 +118,8 @@ describe('EmbedMessageList', () => {
     );
 
     expect(screen.queryByText('Digitando...')).not.toBeInTheDocument();
-    const streamingBubble = screen.getByText('Olá! Posso ajudar com');
-    expect(streamingBubble).toBeInTheDocument();
+    const streamingBubble = screen.getByTestId('embed-streaming-bubble');
+    expect(streamingBubble).toHaveTextContent('Olá! Posso ajudar com');
     expect(streamingBubble).toHaveClass('bg-muted', 'text-foreground');
   });
 });

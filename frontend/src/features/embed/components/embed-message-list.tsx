@@ -2,6 +2,7 @@
 
 import { Loader2 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { EmbedMarkdownContent } from '@/features/embed/components/embed-markdown-content';
 import type { EmbedMessage } from '@/features/embed/types';
 import { cn } from '@/lib/utils';
 
@@ -53,22 +54,30 @@ export function EmbedMessageList({
               key={message.id}
               data-testid="embed-message-bubble"
               className={cn(
-                'max-w-[85%] rounded-lg px-3 py-2 text-sm break-words whitespace-pre-wrap',
+                'max-w-[85%] rounded-lg px-3 py-2 text-sm break-words',
                 message.role === 'user'
-                  ? 'ml-auto bg-primary text-primary-foreground'
+                  ? 'ml-auto whitespace-pre-wrap bg-primary text-primary-foreground'
                   : 'bg-muted text-foreground',
               )}
             >
-              {message.content}
+              {message.role === 'assistant' ? (
+                <EmbedMarkdownContent content={message.content} />
+              ) : (
+                message.content
+              )}
             </div>
           ))}
 
           {isStreaming ? (
             <div
               data-testid="embed-streaming-bubble"
-              className="max-w-[85%] rounded-lg bg-muted px-3 py-2 text-sm text-foreground break-words whitespace-pre-wrap"
+              className="max-w-[85%] rounded-lg bg-muted px-3 py-2 text-sm text-foreground break-words"
             >
-              {streamingText.length > 0 ? streamingText : 'Digitando...'}
+              {streamingText.length > 0 ? (
+                <EmbedMarkdownContent content={streamingText} />
+              ) : (
+                'Digitando...'
+              )}
             </div>
           ) : null}
 
