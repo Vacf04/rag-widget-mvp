@@ -273,14 +273,14 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Throws `NotFoundException` (`404`) when `publicKey` does not exist
-- [ ] Throws `ForbiddenException` (`403`) and logs warning when `Origin` is missing or not in tenant's `allowed_origins`
-- [ ] Uses `onConflictDoNothing` + select for `(tenantId, visitorId)` conversation upsert
-- [ ] Loads at most the last `6` persisted messages in chronological order as LLM history
-- [ ] Returns `mode: 'fallback'` when vector search returns `[]` and `mode: 'llm'` when chunks exist
-- [ ] `persistMessagePair` inserts `user` and `assistant` messages and updates `conversations.updatedAt` in a transaction
-- [ ] Unit tests in `chat.service.spec.ts` pass (≥ 10 tests)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Throws `NotFoundException` (`404`) when `publicKey` does not exist
+- [x] Throws `ForbiddenException` (`403`) and logs warning when `Origin` is missing or not in tenant's `allowed_origins`
+- [x] Uses `onConflictDoNothing` + select for `(tenantId, visitorId)` conversation upsert
+- [x] Loads at most the last `6` persisted messages in chronological order as LLM history
+- [x] Returns `mode: 'fallback'` when vector search returns `[]` and `mode: 'llm'` when chunks exist
+- [x] `persistMessagePair` inserts `user` and `assistant` messages and updates `conversations.updatedAt` in a transaction
+- [x] Unit tests in `chat.service.spec.ts` pass (≥ 10 tests)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
