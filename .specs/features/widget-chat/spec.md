@@ -127,28 +127,28 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| RAG-01 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
-| RAG-02 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
-| RAG-03 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
-| RAG-04 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
-| CHAT-01 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-02 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-03 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-04 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-05 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-06 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-07 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-08 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| CHAT-09 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| EMBED-01 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-02 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-03 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-04 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-05 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-06 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-07 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-08 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
-| EMBED-09 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| RAG-01 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Verify | Verified |
+| RAG-02 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Verify | Verified |
+| RAG-03 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Verify | Verified |
+| RAG-04 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Verify | Verified |
+| CHAT-01 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-02 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-03 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-04 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-05 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-06 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-07 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-08 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| CHAT-09 | P1: Public Widget Chat API with Groq Streaming & Persistence | Verify | Verified |
+| EMBED-01 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-02 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-03 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-04 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-05 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-06 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-07 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-08 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
+| EMBED-09 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Verify | Verified |
 
 **Coverage:** 22 total, 22 mapped to tasks, 0 unmapped
 
