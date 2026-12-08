@@ -509,11 +509,11 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Disables submit button when input is empty or whitespace-only
-- [ ] Calls `onSend(trimmedText)` and clears input on submit / `Enter`
-- [ ] Disables input and button while `disabled` is true
-- [ ] Unit tests in `embed-chat-composer.spec.tsx` pass (≥ 4 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Disables submit button when input is empty or whitespace-only
+- [x] Calls `onSend(trimmedText)` and clears input on submit / `Enter`
+- [x] Disables input and button while `disabled` is true
+- [x] Unit tests in `embed-chat-composer.spec.tsx` pass (≥ 4 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
