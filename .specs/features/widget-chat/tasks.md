@@ -232,9 +232,9 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Trims `visitorId` and rejects missing, blank, or `> 128` char values
-- [ ] Unit tests in `get-widget-messages-query.dto.spec.ts` pass (≥ 3 tests)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Trims `visitorId` and rejects missing, blank, or `> 128` char values
+- [x] Unit tests in `get-widget-messages-query.dto.spec.ts` pass (≥ 3 tests)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
