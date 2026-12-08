@@ -105,9 +105,9 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] `VectorSearchChunk` exposes `id`, `documentId`, `chunkIndex`, `content`, `similarity`
-- [ ] `DEFAULT_VECTOR_TOP_K` is `5` and `DEFAULT_SIMILARITY_THRESHOLD` is `0.35`
-- [ ] Gate passes: `cd backend && npm run build && npm run lint`
+- [x] `VectorSearchChunk` exposes `id`, `documentId`, `chunkIndex`, `content`, `similarity`
+- [x] `DEFAULT_VECTOR_TOP_K` is `5` and `DEFAULT_SIMILARITY_THRESHOLD` is `0.35`
+- [x] Gate passes: `cd backend && npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
