@@ -56,7 +56,7 @@ describe('rag-prompt', () => {
     expect(prompt).toContain(NO_CONTEXT_FALLBACK_MESSAGE);
   });
 
-  it('instructs natural plain-text concise replies without chunk labels', () => {
+  it('instructs natural concise replies without chunk labels or unsupported follow-up offers', () => {
     const chunks: VectorSearchChunk[] = [
       {
         id: 'chunk-1',
@@ -77,8 +77,7 @@ describe('rag-prompt', () => {
     const prompt = buildRagSystemPrompt(chunks);
 
     expect(prompt).not.toContain('[Trecho 1]');
-    expect(prompt).toContain('texto simples');
-    expect(prompt).toContain('Markdown');
     expect(prompt).toContain('conciso');
+    expect(prompt).toContain('Nunca ofereça ou sugira');
   });
 });
