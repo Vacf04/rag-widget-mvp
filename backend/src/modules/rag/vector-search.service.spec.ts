@@ -172,7 +172,10 @@ function unitVector(angleRad: number): number[] {
 }
 
 function vectorWithSimilarity(targetSimilarity: number): number[] {
-  return unitVector(Math.acos(targetSimilarity));
+  const vec = Array.from({ length: 384 }, () => 0);
+  vec[0] = targetSimilarity;
+  vec[1] = Math.sqrt(1 - targetSimilarity * targetSimilarity);
+  return vec;
 }
 
 function flattenSqlText(expr: unknown): string {
@@ -376,14 +379,14 @@ describe('VectorSearchService', () => {
     });
   });
 
-  it('excludes chunks with similarity below 0.35', async () => {
+  it('excludes chunks with similarity below 0.18', async () => {
     const docs: FakeDocument[] = [
       { id: 'doc-1', tenantId: TENANT_A, status: 'READY' },
     ];
     const chunks: FakeChunk[] = [
       { id: 'c-above', tenantId: TENANT_A, documentId: 'doc-1', chunkIndex: 0, content: 'above threshold', embedding: vectorWithSimilarity(0.5) },
-      { id: 'c-exact', tenantId: TENANT_A, documentId: 'doc-1', chunkIndex: 1, content: 'exact threshold', embedding: vectorWithSimilarity(0.35) },
-      { id: 'c-below', tenantId: TENANT_A, documentId: 'doc-1', chunkIndex: 2, content: 'below threshold', embedding: vectorWithSimilarity(0.34) },
+      { id: 'c-exact', tenantId: TENANT_A, documentId: 'doc-1', chunkIndex: 1, content: 'exact threshold', embedding: vectorWithSimilarity(0.18) },
+      { id: 'c-below', tenantId: TENANT_A, documentId: 'doc-1', chunkIndex: 2, content: 'below threshold', embedding: vectorWithSimilarity(0.17) },
     ];
 
     const fake = createFakeDb(docs, chunks);

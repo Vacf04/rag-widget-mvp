@@ -1,5 +1,5 @@
 export const DEFAULT_VECTOR_TOP_K = 5;
-export const DEFAULT_SIMILARITY_THRESHOLD = 0.35;
+export const DEFAULT_SIMILARITY_THRESHOLD = 0.18;
 
 export interface VectorSearchOptions {
   topK?: number;
