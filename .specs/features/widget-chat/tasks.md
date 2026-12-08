@@ -339,10 +339,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Persists and reuses the same ID per `publicKey` in `localStorage`
-- [ ] Falls back to an in-memory session ID without throwing when `localStorage` access fails
-- [ ] Unit tests in `visitor-id.spec.ts` pass (≥ 4 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Persists and reuses the same ID per `publicKey` in `localStorage`
+- [x] Falls back to an in-memory session ID without throwing when `localStorage` access fails
+- [x] Unit tests in `visitor-id.spec.ts` pass (≥ 4 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
