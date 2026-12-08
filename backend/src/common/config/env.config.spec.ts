@@ -30,6 +30,27 @@ describe('validateEnv', () => {
     expect(result.REDIS_PORT).toBe(6379);
   });
 
+  it('defaults GROQ_MODEL to llama-3.1-8b-instant when omitted', () => {
+    const result = validateEnv(validEnv);
+
+    expect(result.GROQ_MODEL).toBe('llama-3.1-8b-instant');
+  });
+
+  it('accepts a non-empty GROQ_MODEL override and rejects empty string', () => {
+    const overridden = validateEnv({
+      ...validEnv,
+      GROQ_MODEL: 'llama-3.3-70b-versatile',
+    });
+    expect(overridden.GROQ_MODEL).toBe('llama-3.3-70b-versatile');
+
+    expect(() =>
+      validateEnv({
+        ...validEnv,
+        GROQ_MODEL: '',
+      }),
+    ).toThrow(/GROQ_MODEL/);
+  });
+
   it('throws when required variables are missing', () => {
     expect(() => validateEnv({})).toThrow(/Invalid environment variables/);
   });

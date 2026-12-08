@@ -44,6 +44,10 @@ export class EnvConfig {
 
   @IsString()
   @IsNotEmpty()
+  GROQ_MODEL: string = 'llama-3.1-8b-instant';
+
+  @IsString()
+  @IsNotEmpty()
   UPLOAD_DIR: string = './uploads';
 }
 
