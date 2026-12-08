@@ -191,9 +191,9 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] `WidgetConfigPublicView` contains only `tenantName` and `allowedOrigins` (no `tenantId`, `email`, or `passwordHash`)
-- [ ] `WidgetSseEvent` discriminates `delta`, `done`, and `error` events
-- [ ] Gate passes: `cd backend && npm run build && npm run lint`
+- [x] `WidgetConfigPublicView` contains only `tenantName` and `allowedOrigins` (no `tenantId`, `email`, or `passwordHash`)
+- [x] `WidgetSseEvent` discriminates `delta`, `done`, and `error` events
+- [x] Gate passes: `cd backend && npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
@@ -664,7 +664,7 @@ Proof: run frontend-unit | ✓ EmbedChatHeader > posts rag-widget:close message 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece`
+**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79`
 **Walked:** none
 
 ---
