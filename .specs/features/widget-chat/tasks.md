@@ -360,10 +360,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Returns `"frame-ancestors 'none'"` for empty list
-- [ ] Joins valid origins separated by spaces (`"frame-ancestors https://a.com http://localhost:3000"`)
-- [ ] Unit tests in `csp.spec.ts` pass (≥ 3 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Returns `"frame-ancestors 'none'"` for empty list
+- [x] Joins valid origins separated by spaces (`"frame-ancestors https://a.com http://localhost:3000"`)
+- [x] Unit tests in `csp.spec.ts` pass (≥ 3 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
