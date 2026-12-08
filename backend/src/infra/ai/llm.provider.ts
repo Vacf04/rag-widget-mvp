@@ -1,0 +1,33 @@
+import { createGroq, type GroqProvider } from '@ai-sdk/groq';
+import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { streamText } from 'ai';
+import type { EnvConfig } from '../../common/config/env.config.js';
+import type { StreamChatInput } from './interfaces/llm.interface.js';
+
+@Injectable()
+export class LlmProvider {
+  private readonly groq: GroqProvider;
+  private readonly modelName: string;
+
+  constructor(private readonly configService: ConfigService<EnvConfig, true>) {
+    this.groq = createGroq({
+      apiKey: this.configService.get('GROQ_API_KEY', { infer: true }),
+    });
+    this.modelName = this.configService.get('GROQ_MODEL', { infer: true });
+  }
+
+  streamChat(input: StreamChatInput): AsyncIterable<string> {
+    const result = streamText({
+      model: this.groq(this.modelName),
+      system: input.systemPrompt,
+      messages: [
+        ...input.history,
+        { role: 'user', content: input.userMessage },
+      ],
+      abortSignal: input.abortSignal,
+    });
+
+    return result.textStream;
+  }
+}

@@ -169,11 +169,11 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Reads `GROQ_API_KEY` and `GROQ_MODEL` via `ConfigService` (no `process.env`)
-- [ ] `streamChat` calls `streamText` with `system`, `messages` (`history` + `userMessage`), and `abortSignal`, returning `result.textStream`
-- [ ] `backend/src/infra/ai/ai.module.ts` exports `LlmProvider`
-- [ ] Unit tests in `llm.provider.spec.ts` pass (≥ 3 tests)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Reads `GROQ_API_KEY` and `GROQ_MODEL` via `ConfigService` (no `process.env`)
+- [x] `streamChat` calls `streamText` with `system`, `messages` (`history` + `userMessage`), and `abortSignal`, returning `result.textStream`
+- [x] `backend/src/infra/ai/ai.module.ts` exports `LlmProvider`
+- [x] Unit tests in `llm.provider.spec.ts` pass (≥ 3 tests)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
