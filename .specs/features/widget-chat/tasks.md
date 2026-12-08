@@ -320,8 +320,8 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Types match backend `WidgetConfigPublicView`, `WidgetMessageView`, and `WidgetSseEvent` contracts
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
+- [x] Types match backend `WidgetConfigPublicView`, `WidgetMessageView`, and `WidgetSseEvent` contracts
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
@@ -664,7 +664,7 @@ Proof: run frontend-unit | ✓ EmbedChatHeader > posts rag-widget:close message 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79`
+**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79` returned (`3f6c285`); batch-3 (Phase 3: T12-T18) at HEAD `3f6c285`
 **Walked:** none
 
 ---
