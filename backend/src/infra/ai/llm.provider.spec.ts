@@ -92,10 +92,11 @@ describe('LlmProvider', () => {
         { role: 'assistant', content: 'Olá! Como posso ajudar?' },
         { role: 'user', content: 'Qual o horário?' },
       ],
-      maxOutputTokens: 400,
+      maxOutputTokens: 600,
       providerOptions: {
         groq: {
-          reasoningEffort: 'none',
+          reasoningEffort: 'low',
+          reasoningFormat: 'hidden',
         },
       },
       abortSignal: undefined,

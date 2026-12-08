@@ -5,7 +5,7 @@ import { streamText } from 'ai';
 import type { EnvConfig } from '../../common/config/env.config.js';
 import type { StreamChatInput } from './interfaces/llm.interface.js';
 
-export const DEFAULT_MAX_OUTPUT_TOKENS = 400;
+export const DEFAULT_MAX_OUTPUT_TOKENS = 600;
 
 @Injectable()
 export class LlmProvider {
@@ -30,7 +30,8 @@ export class LlmProvider {
       maxOutputTokens: DEFAULT_MAX_OUTPUT_TOKENS,
       providerOptions: {
         groq: {
-          reasoningEffort: 'none',
+          reasoningEffort: 'low',
+          reasoningFormat: 'hidden',
         },
       },
       abortSignal: input.abortSignal,

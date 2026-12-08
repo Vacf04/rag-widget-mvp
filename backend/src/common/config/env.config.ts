@@ -44,7 +44,7 @@ export class EnvConfig {
 
   @IsString()
   @IsNotEmpty()
-  GROQ_MODEL: string = 'qwen/qwen3.8-27b';
+  GROQ_MODEL: string = 'openai/gpt-oss-20b';
 
   @IsString()
   @IsNotEmpty()
