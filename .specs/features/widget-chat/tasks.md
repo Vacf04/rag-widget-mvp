@@ -402,10 +402,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Calls `apiClient.get<EmbedConfig>('/chat/widget/${encodeURIComponent(publicKey)}/config')`
-- [ ] Returns `ApiResponse<EmbedConfig>` cleanly for 200 and 404/error responses
-- [ ] Unit tests in `get-embed-config.spec.ts` pass (≥ 3 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Calls `apiClient.get<EmbedConfig>('/chat/widget/${encodeURIComponent(publicKey)}/config')`
+- [x] Returns `ApiResponse<EmbedConfig>` cleanly for 200 and 404/error responses
+- [x] Unit tests in `get-embed-config.spec.ts` pass (≥ 3 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
