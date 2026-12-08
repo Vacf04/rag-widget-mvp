@@ -554,10 +554,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Renders `<EmbedChat publicKey={publicKey} tenantName={config.tenantName} />` when config succeeds
-- [ ] Renders `"Assistente indisponível."` when tenant is not found or API fails
-- [ ] Unit tests in `frontend/src/app/embed/[publicKey]/page.spec.tsx` pass (≥ 2 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Renders `<EmbedChat publicKey={publicKey} tenantName={config.tenantName} />` when config succeeds
+- [x] Renders `"Assistente indisponível."` when tenant is not found or API fails
+- [x] Unit tests in `frontend/src/app/embed/[publicKey]/page.spec.tsx` pass (≥ 2 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
