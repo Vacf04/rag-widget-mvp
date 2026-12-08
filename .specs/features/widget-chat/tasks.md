@@ -423,10 +423,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] `getEmbedMessages` calls `apiClient.get` with `visitorId` query param
-- [ ] `streamEmbedMessage` sends `POST` JSON, distinguishes `403`/`404`/other HTTP errors from `200` SSE stream, and forwards parsed SSE events
-- [ ] Unit tests in `embed-chat-client.spec.ts` pass (≥ 5 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] `getEmbedMessages` calls `apiClient.get` with `visitorId` query param
+- [x] `streamEmbedMessage` sends `POST` JSON, distinguishes `403`/`404`/other HTTP errors from `200` SSE stream, and forwards parsed SSE events
+- [x] Unit tests in `embed-chat-client.spec.ts` pass (≥ 5 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
