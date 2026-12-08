@@ -381,10 +381,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Handles events split across arbitrary byte chunks and multiple events in one chunk
-- [ ] Dispatches `delta`, `done`, and `error` events in order
-- [ ] Unit tests in `sse-parser.spec.ts` pass (≥ 4 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Handles events split across arbitrary byte chunks and multiple events in one chunk
+- [x] Dispatches `delta`, `done`, and `error` events in order
+- [x] Unit tests in `sse-parser.spec.ts` pass (≥ 4 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
