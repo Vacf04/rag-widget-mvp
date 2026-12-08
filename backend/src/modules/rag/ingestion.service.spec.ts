@@ -253,13 +253,13 @@ describe('IngestionService', () => {
 
     await service.ingest({ documentId: DOC_ID, tenantId: TENANT_ID });
 
-    expect(fake.chunkRows).toHaveLength(3);
+    expect(fake.chunkRows).toHaveLength(5);
     fake.chunkRows.forEach((row, index) => {
       expect(row.chunkIndex).toBe(index);
       expect(row.tenantId).toBe(TENANT_ID);
       expect(row.documentId).toBe(DOC_ID);
       expect(row.content.length).toBeGreaterThan(0);
-      expect(row.content.length).toBeLessThanOrEqual(1000);
+      expect(row.content.length).toBeLessThanOrEqual(450);
       expect(row.embedding).toHaveLength(384);
     });
   });

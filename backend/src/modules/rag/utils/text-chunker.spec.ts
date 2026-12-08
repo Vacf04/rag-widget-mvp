@@ -1,19 +1,31 @@
 import { chunkText } from './text-chunker.js';
 
 describe('chunkText', () => {
-  it('splits into chunks of at most 1000 chars overlapping by 200', () => {
-    const text = Array.from({ length: 2200 }, (_, i) =>
+  it('splits continuous text into chunks of at most 450 chars overlapping by 80', () => {
+    const text = Array.from({ length: 1000 }, (_, i) =>
       String.fromCharCode(65 + (i % 26)),
     ).join('');
 
     const chunks = chunkText(text);
 
     expect(chunks).toHaveLength(3);
-    expect(chunks[0]).toHaveLength(1000);
-    expect(chunks[1]).toHaveLength(1000);
-    expect(chunks[2]).toHaveLength(600);
-    expect(chunks[0].slice(-200)).toBe(chunks[1].slice(0, 200));
-    expect(chunks[1].slice(-200)).toBe(chunks[2].slice(0, 200));
+    expect(chunks[0]).toHaveLength(450);
+    expect(chunks[1]).toHaveLength(450);
+    expect(chunks[2]).toHaveLength(260);
+    expect(chunks[0].slice(-80)).toBe(chunks[1].slice(0, 80));
+    expect(chunks[1].slice(-80)).toBe(chunks[2].slice(0, 80));
+  });
+
+  it('prefers paragraph and word boundaries instead of cutting mid-word', () => {
+    const paragraph1 = 'Plano Essencial para MEI e autônomos com controle financeiro básico.'.repeat(4);
+    const paragraph2 = 'Plano Crescimento para pequenas empresas e comércio com estoque.'.repeat(4);
+    const text = `${paragraph1}\n\n${paragraph2}`;
+
+    const chunks = chunkText(text, 320, 40);
+
+    expect(chunks.length).toBeGreaterThanOrEqual(2);
+    expect(chunks[0]).toBe(paragraph1);
+    expect(chunks[1]).toContain('Plano Crescimento');
   });
 
   it('returns a single trimmed chunk for short text', () => {
