@@ -465,10 +465,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Renders tenant name and subtitle with `bg-primary text-primary-foreground`
-- [ ] Clicking close button calls `window.parent.postMessage({ type: 'rag-widget:close' }, '*')`
-- [ ] Unit tests in `embed-chat-header.spec.tsx` pass (≥ 2 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Renders tenant name and subtitle with `bg-primary text-primary-foreground`
+- [x] Clicking close button calls `window.parent.postMessage({ type: 'rag-widget:close' }, '*')`
+- [x] Unit tests in `embed-chat-header.spec.tsx` pass (≥ 2 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
@@ -664,7 +664,7 @@ Proof: run frontend-unit | ✓ EmbedChatHeader > posts rag-widget:close message 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79` returned (`3f6c285`); batch-3 (Phase 3: T12-T18) at HEAD `3f6c285`
+**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79` returned (`3f6c285`); batch-3 (Phase 3: T12-T18) at HEAD `3f6c285` returned (`e8622e4`); batch-4 (Phase 4: T19-T24) at HEAD `e8622e4`
 **Walked:** none
 
 ---
