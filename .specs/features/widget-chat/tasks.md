@@ -252,10 +252,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] `NO_CONTEXT_FALLBACK_MESSAGE` equals `"Desculpe, não encontrei informações suficientes na base de conhecimento para responder a essa pergunta."`
-- [ ] `buildRagSystemPrompt(chunks)` embeds chunk contents with grounding instructions to never invent facts outside context
-- [ ] Unit tests in `rag-prompt.spec.ts` pass (≥ 3 tests)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] `NO_CONTEXT_FALLBACK_MESSAGE` equals `"Desculpe, não encontrei informações suficientes na base de conhecimento para responder a essa pergunta."`
+- [x] `buildRagSystemPrompt(chunks)` embeds chunk contents with grounding instructions to never invent facts outside context
+- [x] Unit tests in `rag-prompt.spec.ts` pass (≥ 3 tests)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
