@@ -211,10 +211,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Trims whitespace before validation so whitespace-only `message` or `visitorId` fails `400`
-- [ ] Enforces `@MaxLength(128)` on `visitorId` and `@MaxLength(2000)` on `message`
-- [ ] Unit tests in `send-widget-message.dto.spec.ts` pass (≥ 4 tests)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Trims whitespace before validation so whitespace-only `message` or `visitorId` fails `400`
+- [x] Enforces `@MaxLength(128)` on `visitorId` and `@MaxLength(2000)` on `message`
+- [x] Unit tests in `send-widget-message.dto.spec.ts` pass (≥ 4 tests)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick
