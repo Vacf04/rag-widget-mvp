@@ -149,9 +149,9 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] `LlmHistoryMessage` types `{ role: 'user' | 'assistant'; content: string }`
-- [ ] `StreamChatInput` types `{ systemPrompt: string; history: LlmHistoryMessage[]; userMessage: string; abortSignal?: AbortSignal }`
-- [ ] Gate passes: `cd backend && npm run build && npm run lint`
+- [x] `LlmHistoryMessage` types `{ role: 'user' | 'assistant'; content: string }`
+- [x] `StreamChatInput` types `{ systemPrompt: string; history: LlmHistoryMessage[]; userMessage: string; abortSignal?: AbortSignal }`
+- [x] Gate passes: `cd backend && npm run build && npm run lint`
 
 **Tests**: none
 **Gate**: build
