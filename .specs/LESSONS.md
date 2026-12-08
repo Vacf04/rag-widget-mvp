@@ -44,6 +44,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: WIDGET-02 AC 2 (validation/url)
 - last seen: 2026-12-07T22:08:27Z
 
+### L-006 - In Drizzle query-builder fakes, inspect the orderBy SQL expression and respect asc/desc direction instead of hardcoding sort order.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `backend/tests` · harmful: 0
+- features: widget-chat
+- evidence: C1 (vector-search.service.spec.ts) (backend/tests)
+- last seen: 2026-12-08T20:35:03Z
+
+### L-007 - In Drizzle select mocks, enforce .limit(n) via result.slice(0, n) and seed >n rows so changing or removing a limit fails the test.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `backend/tests` · harmful: 0
+- features: widget-chat
+- evidence: C6 (chat.service.spec.ts) (backend/tests)
+- last seen: 2026-12-08T20:35:03Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
