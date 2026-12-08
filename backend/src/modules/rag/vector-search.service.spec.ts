@@ -175,6 +175,22 @@ function vectorWithSimilarity(targetSimilarity: number): number[] {
   return unitVector(Math.acos(targetSimilarity));
 }
 
+function flattenSqlText(expr: unknown): string {
+  if (typeof expr === 'string') return expr;
+  if (!expr || typeof expr !== 'object') return '';
+  if ('queryChunks' in expr && Array.isArray((expr as { queryChunks: unknown[] }).queryChunks)) {
+    return (expr as { queryChunks: unknown[] }).queryChunks.map(flattenSqlText).join('');
+  }
+  if ('value' in expr) {
+    const val = (expr as { value: unknown }).value;
+    if (Array.isArray(val) && val.every((item) => typeof item === 'string')) {
+      return val.join('');
+    }
+    if (typeof val === 'string') return val;
+  }
+  return '';
+}
+
 function createFakeDb(docs: FakeDocument[], chunks: FakeChunk[]) {
   let capturedWhereExpr: unknown;
   let capturedOrderExpr: unknown;
@@ -242,7 +258,21 @@ function createFakeDb(docs: FakeDocument[], chunks: FakeChunk[]) {
                           results = results.filter((r) => r.similarity >= minSimilarity);
                         }
 
-                        results.sort((a, b) => a.distance - b.distance);
+                        const orderSql = flattenSqlText(orderExpr).toLowerCase();
+                        if (!orderSql.includes('<=>')) {
+                          throw new Error(
+                            `Expected orderBy to use cosine distance (<=>), got: "${orderSql}"`,
+                          );
+                        }
+                        if (orderSql.includes('desc')) {
+                          results.sort((a, b) => b.distance - a.distance);
+                        } else if (orderSql.includes('asc')) {
+                          results.sort((a, b) => a.distance - b.distance);
+                        } else {
+                          throw new Error(
+                            `Expected explicit asc/desc direction in orderBy, got: "${orderSql}"`,
+                          );
+                        }
 
                         return results.slice(0, limitCount).map((r) => ({
                           id: r.chunk.id,

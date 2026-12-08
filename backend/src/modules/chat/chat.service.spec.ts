@@ -10,6 +10,27 @@ const TENANT_ID = '11111111-1111-1111-1111-111111111111';
 const CONVERSATION_ID = '22222222-2222-2222-2222-222222222222';
 const PUBLIC_KEY = 'pk_acme_123';
 
+function flattenSqlText(expr: unknown): string {
+  if (typeof expr === 'string') return expr;
+  if (!expr || typeof expr !== 'object') return '';
+  if (
+    'queryChunks' in expr &&
+    Array.isArray((expr as { queryChunks: unknown[] }).queryChunks)
+  ) {
+    return (expr as { queryChunks: unknown[] }).queryChunks
+      .map(flattenSqlText)
+      .join('');
+  }
+  if ('value' in expr) {
+    const val = (expr as { value: unknown }).value;
+    if (Array.isArray(val) && val.every((item) => typeof item === 'string')) {
+      return val.join('');
+    }
+    if (typeof val === 'string') return val;
+  }
+  return '';
+}
+
 function createDbMock(config: {
   selectQueue?: unknown[][];
   insertReturning?: unknown[];
@@ -19,6 +40,8 @@ function createDbMock(config: {
   const txInsertReturningQueue = [...(config.txInsertReturningQueue ?? [])];
   const txInsertedValues: unknown[] = [];
   const txUpdatedValues: unknown[] = [];
+  const capturedOrderBys: string[] = [];
+  const capturedLimits: number[] = [];
 
   const nextSelectResult = () => selectQueue.shift() ?? [];
 
@@ -28,8 +51,16 @@ function createDbMock(config: {
     const chain = Object.assign(promise, {
       from: vi.fn().mockReturnThis(),
       where: vi.fn().mockReturnThis(),
-      orderBy: vi.fn().mockReturnThis(),
-      limit: vi.fn().mockImplementation(() => Promise.resolve(result)),
+      orderBy: vi.fn().mockImplementation((...args: unknown[]) => {
+        capturedOrderBys.push(
+          args.map((arg) => flattenSqlText(arg).toLowerCase()).join(', '),
+        );
+        return chain;
+      }),
+      limit: vi.fn().mockImplementation((n: number) => {
+        capturedLimits.push(n);
+        return Promise.resolve(result.slice(0, n));
+      }),
     });
     return chain;
   };
@@ -82,6 +113,8 @@ function createDbMock(config: {
     transaction,
     txInsertedValues,
     txUpdatedValues,
+    capturedOrderBys,
+    capturedLimits,
   };
 }
 
@@ -299,6 +332,8 @@ describe('ChatService', () => {
 
   it('prepares LLM reply with grounded prompt and last 6 history messages', async () => {
     const recentDesc = [
+      { role: 'assistant' as const, content: 'Resp 4' },
+      { role: 'user' as const, content: 'Perg 4' },
       { role: 'assistant' as const, content: 'Resp 3' },
       { role: 'user' as const, content: 'Perg 3' },
       { role: 'assistant' as const, content: 'Resp 2' },
@@ -315,7 +350,7 @@ describe('ChatService', () => {
         similarity: 0.92,
       },
     ];
-    const { db } = createDbMock({
+    const { db, capturedOrderBys, capturedLimits } = createDbMock({
       selectQueue: [
         [{ id: TENANT_ID, name: 'Acme Corp' }],
         [{ origin: 'https://acme.com' }],
@@ -334,6 +369,10 @@ describe('ChatService', () => {
       { visitorId: 'visitor-1', message: 'Qual o horário do suporte?' },
     );
 
+    expect(capturedLimits).toContain(6);
+    expect(capturedOrderBys.some((sqlText) => sqlText.includes('desc'))).toBe(
+      true,
+    );
     expect(prepared.mode).toBe('llm');
     if (prepared.mode === 'llm') {
       expect(prepared.tenantId).toBe(TENANT_ID);
@@ -343,12 +382,12 @@ describe('ChatService', () => {
         'O suporte funciona 24 horas por dia.',
       );
       expect(prepared.history).toEqual([
-        { role: 'user', content: 'Perg 1' },
-        { role: 'assistant', content: 'Resp 1' },
         { role: 'user', content: 'Perg 2' },
         { role: 'assistant', content: 'Resp 2' },
         { role: 'user', content: 'Perg 3' },
         { role: 'assistant', content: 'Resp 3' },
+        { role: 'user', content: 'Perg 4' },
+        { role: 'assistant', content: 'Resp 4' },
       ]);
       expect(prepared.history).toHaveLength(6);
     }
