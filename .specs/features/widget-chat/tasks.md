@@ -531,12 +531,12 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Loads history on mount with `visitorId` and displays messages or welcome state
-- [ ] Appends user message immediately on send, streams `delta` tokens live, finalizes on `done`, and re-enables composer
-- [ ] Displays `"Este site não está autorizado a usar este chat."` and disables input on `403`
-- [ ] Displays recoverable error banner with retry button on stream/network error without keeping empty assistant bubble
-- [ ] Unit tests in `embed-chat.spec.tsx` pass (≥ 6 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Loads history on mount with `visitorId` and displays messages or welcome state
+- [x] Appends user message immediately on send, streams `delta` tokens live, finalizes on `done`, and re-enables composer
+- [x] Displays `"Este site não está autorizado a usar este chat."` and disables input on `403`
+- [x] Displays recoverable error banner with retry button on stream/network error without keeping empty assistant bubble
+- [x] Unit tests in `embed-chat.spec.tsx` pass (≥ 6 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
