@@ -30,10 +30,10 @@ describe('validateEnv', () => {
     expect(result.REDIS_PORT).toBe(6379);
   });
 
-  it('defaults GROQ_MODEL to llama-3.1-8b-instant when omitted', () => {
+  it('defaults GROQ_MODEL to openai/gpt-oss-20b when omitted', () => {
     const result = validateEnv(validEnv);
 
-    expect(result.GROQ_MODEL).toBe('llama-3.1-8b-instant');
+    expect(result.GROQ_MODEL).toBe('openai/gpt-oss-20b');
   });
 
   it('accepts a non-empty GROQ_MODEL override and rejects empty string', () => {
