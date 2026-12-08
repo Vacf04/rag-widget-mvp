@@ -444,10 +444,10 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Sets `Content-Security-Policy: frame-ancestors <origins>` when tenant has allowed origins
-- [ ] Sets `Content-Security-Policy: frame-ancestors 'none'` when tenant has zero origins, is not found, or backend fails
-- [ ] Unit tests in `frontend/src/proxy.spec.ts` pass (≥ 4 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Sets `Content-Security-Policy: frame-ancestors <origins>` when tenant has allowed origins
+- [x] Sets `Content-Security-Policy: frame-ancestors 'none'` when tenant has zero origins, is not found, or backend fails
+- [x] Unit tests in `frontend/src/proxy.spec.ts` pass (≥ 4 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
