@@ -664,8 +664,8 @@ Proof: run frontend-unit | ✓ EmbedChatHeader > posts rag-widget:close message 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79` returned (`3f6c285`); batch-3 (Phase 3: T12-T18) at HEAD `3f6c285` returned (`e8622e4`); batch-4 (Phase 4: T19-T24) at HEAD `e8622e4`
-**Walked:** none
+**Dispatched:** batch-1 (Phase 1: T1-T5) at HEAD `e465ece` returned (`f740f79`); batch-2 (Phase 2: T6-T11) at HEAD `f740f79` returned (`3f6c285`); batch-3 (Phase 3: T12-T18) at HEAD `3f6c285` returned (`e8622e4`); batch-4 (Phase 4: T19-T24) at HEAD `e8622e4` returned (`f9d3554`)
+**Walked:** Browser walk handed to user (no headless browser tool and local postgres port 5432 occupied by another container). User walk steps: (1) start `docker compose -f docker-compose.dev.yml up -d`, backend (`npm run start:dev`) and frontend (`npm run dev`); (2) sign in at `http://localhost:3000/login`, upload a PDF/TXT in `/documents` until `READY`, register `http://localhost:3000` in `/widget` `allowed_origins` and copy `publicKey`; (3) open `http://localhost:3000/embed/<publicKey>` to verify welcome state, live streaming reply, zero-chunk fallback, history restore on reload, and `X` close postMessage via `widget.js`.
 
 ---
 
