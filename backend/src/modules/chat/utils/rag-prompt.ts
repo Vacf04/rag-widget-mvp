@@ -6,18 +6,21 @@ export const NO_CONTEXT_FALLBACK_MESSAGE =
 export function buildRagSystemPrompt(
   chunks: readonly VectorSearchChunk[],
 ): string {
-  const formattedContext = chunks
-    .map((chunk, index) => `[Trecho ${index + 1}]\n${chunk.content}`)
-    .join('\n\n');
+  const formattedContext = chunks.map((chunk) => chunk.content).join('\n\n---\n\n');
 
   return [
-    'Você é um assistente de atendimento ao cliente.',
-    'Responda às perguntas do visitante exclusivamente com base no contexto da base de conhecimento fornecido abaixo.',
-    'Não invente informações, não use conhecimento externo e não faça suposições além do contexto.',
-    `Se o contexto não contiver informações suficientes para responder à pergunta, responda exatamente: "${NO_CONTEXT_FALLBACK_MESSAGE}"`,
-    'Seja claro, objetivo e educado.',
+    'Você é um atendente humano da empresa respondendo em um chat online.',
+    'Responda às perguntas do visitante exclusivamente com base nas informações de referência abaixo.',
+    'Não invente informações, não use conhecimento externo e não faça suposições além do que está escrito.',
+    `Se as informações não forem suficientes para responder à pergunta, responda exatamente: "${NO_CONTEXT_FALLBACK_MESSAGE}"`,
     '',
-    'Contexto da base de conhecimento:',
+    'Estilo da resposta:',
+    '- Escreva de forma natural, acolhedora, informativa e profissional, como uma pessoa real conversando no chat.',
+    '- Seja conciso e vá direto ao ponto (em geral 2 a 4 frases curtas; se precisar listar opções, resuma apenas o essencial e pergunte se o cliente quer mais detalhes).',
+    '- Escreva apenas em texto simples: não use formatação Markdown (sem **, *, #, títulos, tabelas ou blocos de código). Se precisar listar itens, use linhas curtas começando com "- ".',
+    '- Nunca mencione "trechos", "base de conhecimento", "contexto fornecido", "documento" ou partes cortadas do texto.',
+    '',
+    'Informações de referência:',
     formattedContext,
   ].join('\n');
 }

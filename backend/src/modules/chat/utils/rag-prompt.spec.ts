@@ -55,4 +55,30 @@ describe('rag-prompt', () => {
     expect(prompt).toContain('Não invente');
     expect(prompt).toContain(NO_CONTEXT_FALLBACK_MESSAGE);
   });
+
+  it('instructs natural plain-text concise replies without chunk labels', () => {
+    const chunks: VectorSearchChunk[] = [
+      {
+        id: 'chunk-1',
+        documentId: 'doc-1',
+        chunkIndex: 0,
+        content: 'Plano Escala custa R$ 249,90/mês.',
+        similarity: 0.85,
+      },
+      {
+        id: 'chunk-2',
+        documentId: 'doc-1',
+        chunkIndex: 1,
+        content: 'Teste grátis por 14 dias.',
+        similarity: 0.72,
+      },
+    ];
+
+    const prompt = buildRagSystemPrompt(chunks);
+
+    expect(prompt).not.toContain('[Trecho 1]');
+    expect(prompt).toContain('texto simples');
+    expect(prompt).toContain('Markdown');
+    expect(prompt).toContain('conciso');
+  });
 });
