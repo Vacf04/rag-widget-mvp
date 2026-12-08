@@ -131,15 +131,15 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | RAG-02 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
 | RAG-03 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
 | RAG-04 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
-| CHAT-01 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-02 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-03 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-04 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-05 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-06 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-07 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-08 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
-| CHAT-09 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
+| CHAT-01 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-02 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-03 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-04 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-05 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-06 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-07 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-08 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
+| CHAT-09 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
 | EMBED-01 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
 | EMBED-02 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
 | EMBED-03 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |

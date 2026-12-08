@@ -298,11 +298,11 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] `GET /chat/widget/:publicKey/config` and `GET /chat/widget/:publicKey/messages` return `ApiResponse<T>` via `ApiResponseUtil.success`
-- [ ] `POST /chat/widget/:publicKey/messages` validates before flushing SSE headers, streams `delta` + `done` (or `error` on mid-stream Groq failure without persisting partial text), and aborts upstream stream on client disconnect
-- [ ] `ChatModule` and `AiModule` registered in `backend/src/app.module.ts`
-- [ ] E2E tests in `backend/test/chat.e2e-spec.ts` pass (≥ 9 tests covering all routes, streaming, fallback, history, 400, 403, 404, Groq error)
-- [ ] Gate passes: `cd backend && npm test && npm run test:e2e`
+- [x] `GET /chat/widget/:publicKey/config` and `GET /chat/widget/:publicKey/messages` return `ApiResponse<T>` via `ApiResponseUtil.success`
+- [x] `POST /chat/widget/:publicKey/messages` validates before flushing SSE headers, streams `delta` + `done` (or `error` on mid-stream Groq failure without persisting partial text), and aborts upstream stream on client disconnect
+- [x] `ChatModule` and `AiModule` registered in `backend/src/app.module.ts`
+- [x] E2E tests in `backend/test/chat.e2e-spec.ts` pass (≥ 9 tests covering all routes, streaming, fallback, history, 400, 403, 404, Groq error)
+- [x] Gate passes: `cd backend && npm test && npm run test:e2e`
 
 **Tests**: e2e
 **Gate**: full

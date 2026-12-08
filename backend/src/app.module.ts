@@ -6,9 +6,11 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { type EnvConfig, validateEnv } from './common/config/env.config.js';
+import { AiModule } from './infra/ai/ai.module.js';
 import { DatabaseModule } from './infra/database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard.js';
+import { ChatModule } from './modules/chat/chat.module.js';
 import { DocumentsModule } from './modules/documents/documents.module.js';
 import { RagModule } from './modules/rag/rag.module.js';
 import { TenantsModule } from './modules/tenants/tenants.module.js';
@@ -38,7 +40,9 @@ import { TenantsModule } from './modules/tenants/tenants.module.js';
       }),
     }),
     DatabaseModule,
+    AiModule,
     AuthModule,
+    ChatModule,
     DocumentsModule,
     RagModule,
     TenantsModule,
