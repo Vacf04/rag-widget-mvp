@@ -486,12 +486,12 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Shows loading state while `isLoadingHistory` is true
-- [ ] Shows `"Olá! Como posso ajudar você hoje?"` when loaded with zero messages
-- [ ] Renders user bubbles with `bg-primary text-primary-foreground` and assistant bubbles with `bg-muted text-foreground`
-- [ ] Shows `"Digitando..."` while streaming before first token, then renders streaming text live
-- [ ] Unit tests in `embed-message-list.spec.tsx` pass (≥ 5 tests)
-- [ ] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Shows loading state while `isLoadingHistory` is true
+- [x] Shows `"Olá! Como posso ajudar você hoje?"` when loaded with zero messages
+- [x] Renders user bubbles with `bg-primary text-primary-foreground` and assistant bubbles with `bg-muted text-foreground`
+- [x] Shows `"Digitando..."` while streaming before first token, then renders streaming text live
+- [x] Unit tests in `embed-message-list.spec.tsx` pass (≥ 5 tests)
+- [x] Gate passes: `cd frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: unit
 **Gate**: quick
