@@ -28,6 +28,11 @@ export class LlmProvider {
         { role: 'user', content: input.userMessage },
       ],
       maxOutputTokens: DEFAULT_MAX_OUTPUT_TOKENS,
+      providerOptions: {
+        groq: {
+          reasoningEffort: 'none',
+        },
+      },
       abortSignal: input.abortSignal,
     });
 

@@ -93,6 +93,11 @@ describe('LlmProvider', () => {
         { role: 'user', content: 'Qual o horário?' },
       ],
       maxOutputTokens: 400,
+      providerOptions: {
+        groq: {
+          reasoningEffort: 'none',
+        },
+      },
       abortSignal: undefined,
     });
   });
