@@ -127,10 +127,10 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| RAG-01 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Tasks | In Tasks |
-| RAG-02 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Tasks | In Tasks |
-| RAG-03 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Tasks | In Tasks |
-| RAG-04 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Tasks | In Tasks |
+| RAG-01 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
+| RAG-02 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
+| RAG-03 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
+| RAG-04 | P1: Tenant-Scoped Vector Retrieval (RAG Search) | Execute | Implemented |
 | CHAT-01 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
 | CHAT-02 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |
 | CHAT-03 | P1: Public Widget Chat API with Groq Streaming & Persistence | Tasks | In Tasks |

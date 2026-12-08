@@ -125,13 +125,13 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Generates query embedding via `EmbeddingProvider.embed([query])`
-- [ ] Filters by `documentChunks.tenantId = tenantId` and `documents.status = 'READY'`
-- [ ] Filters chunks with similarity `>= 0.35`, orders by cosine distance ascending, limits to `5`
-- [ ] Returns `[]` cleanly when no chunks match or query is blank
-- [ ] Exported in `backend/src/modules/rag/rag.module.ts`
-- [ ] Unit tests in `vector-search.service.spec.ts` pass (≥ 5 tests)
-- [ ] Gate passes: `cd backend && npm test`
+- [x] Generates query embedding via `EmbeddingProvider.embed([query])`
+- [x] Filters by `documentChunks.tenantId = tenantId` and `documents.status = 'READY'`
+- [x] Filters chunks with similarity `>= 0.35`, orders by cosine distance ascending, limits to `5`
+- [x] Returns `[]` cleanly when no chunks match or query is blank
+- [x] Exported in `backend/src/modules/rag/rag.module.ts`
+- [x] Unit tests in `vector-search.service.spec.ts` pass (≥ 5 tests)
+- [x] Gate passes: `cd backend && npm test`
 
 **Tests**: unit
 **Gate**: quick

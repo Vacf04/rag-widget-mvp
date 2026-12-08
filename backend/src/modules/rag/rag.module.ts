@@ -9,6 +9,7 @@ import { IngestionService } from './ingestion.service.js';
 import { EmbeddingProvider } from './providers/embedding.provider.js';
 import { TextExtractorProvider } from './providers/text-extractor.provider.js';
 import { RagIngestionProcessor } from './rag-ingestion.processor.js';
+import { VectorSearchService } from './vector-search.service.js';
 
 @Module({
   imports: [
@@ -23,6 +24,8 @@ import { RagIngestionProcessor } from './rag-ingestion.processor.js';
     IngestionService,
     TextExtractorProvider,
     EmbeddingProvider,
+    VectorSearchService,
   ],
+  exports: [VectorSearchService],
 })
 export class RagModule {}
