@@ -47,6 +47,14 @@
     iframe.style.display = isOpen ? 'block' : 'none';
   });
 
+  window.addEventListener('message', function (event) {
+    if (event.origin !== baseUrl) return;
+    if (!event.data || event.data.type !== 'rag-widget:close') return;
+
+    isOpen = false;
+    iframe.style.display = 'none';
+  });
+
   container.appendChild(iframe);
   container.appendChild(button);
   document.body.appendChild(container);

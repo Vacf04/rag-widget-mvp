@@ -575,9 +575,9 @@ T19 → T20 → T21 → T22 → T23 → T24
 
 **Done when**:
 
-- [ ] Receiving `{ type: 'rag-widget:close' }` from `baseUrl` sets `isOpen = false` and `iframe.style.display = 'none'`
-- [ ] Messages from other origins or with other payloads are ignored
-- [ ] Gate passes: `cd backend && npm run build && npm run lint && npm test && npm run test:e2e && cd ../frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
+- [x] Receiving `{ type: 'rag-widget:close' }` from `baseUrl` sets `isOpen = false` and `iframe.style.display = 'none'`
+- [x] Messages from other origins or with other payloads are ignored
+- [x] Gate passes: `cd backend && npm run build && npm run lint && npm test && npm run test:e2e && cd ../frontend && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build && npm run lint && NEXT_PUBLIC_API_URL=http://localhost:3001 NEXT_PUBLIC_APP_URL=http://localhost:3000 npm test`
 
 **Tests**: none
 **Gate**: build

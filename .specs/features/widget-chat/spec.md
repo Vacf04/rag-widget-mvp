@@ -140,15 +140,15 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | CHAT-07 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
 | CHAT-08 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
 | CHAT-09 | P1: Public Widget Chat API with Groq Streaming & Persistence | Execute | Implemented |
-| EMBED-01 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-02 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-03 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-04 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-05 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-06 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-07 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-08 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
-| EMBED-09 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Tasks | In Tasks |
+| EMBED-01 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-02 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-03 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-04 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-05 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-06 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-07 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-08 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
+| EMBED-09 | P1: Isolated Widget Chat UI (`/embed/[publicKey]`) | Execute | Implemented |
 
 **Coverage:** 22 total, 22 mapped to tasks, 0 unmapped
 
